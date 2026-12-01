@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[[NOM DU PROJET]] — Étude de cas, [[prestation]] | Impulzia</title>
+  <meta name="description" content="[[Description de 150 caractères environ]]">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://impulzia.fr/realisations/[[slug]].html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Impulzia">
+  <meta property="og:title" content="[[NOM DU PROJET]] — Étude de cas | Impulzia">
+  <meta property="og:description" content="[[Description de 150 caractères environ]]">
+  <meta property="og:url" content="https://impulzia.fr/realisations/[[slug]].html">
+  <meta property="og:image" content="https://impulzia.fr/assets/realisations/[[dossier]]/accueil-desktop.webp">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1000">
+  <meta property="og:image:alt" content="Page d’accueil du site [[NOM DU PROJET]]">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/realisations.css">
+  <link rel="stylesheet" href="../css/etude-de-cas.css">
+  <link rel="stylesheet" href="../css/portfolio-cta.css">
+  <!-- Données structurées : reprendre le bloc JSON-LD de tizipedia.html en remplaçant uniquement des informations vérifiées -->
+</head>
+<body class="works-page case-study">
+  <nav id="navbar" role="navigation" aria-label="Navigation principale">
+    <div class="container nav-inner">
+
+      <a href="../index.html#accueil" class="nav-logo" aria-label="Impulzia — Retour à l'accueil">
+        <svg width="44" height="44" viewBox="0 0 64 64" overflow="visible" aria-hidden="true" class="nav-logo-svg">
+          <defs>
+            <linearGradient id="logo-nav" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1A73E8" />
+              <stop offset="100%" stop-color="#00D4AA" />
+            </linearGradient>
+          </defs>
+          <line x1="10" y1="54" x2="32" y2="34" stroke="url(#logo-nav)" stroke-width="4" stroke-linecap="round"/>
+          <line x1="32" y1="34" x2="54" y2="14" stroke="url(#logo-nav)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="10" cy="54" r="6.5" fill="#1A73E8"/>
+          <circle cx="32" cy="34" r="8.5" fill="url(#logo-nav)"/>
+          <circle cx="54" cy="14" r="11.5" fill="#00D4AA" style="filter: drop-shadow(0 0 8px rgba(0,212,170,0.85));"/>
+        </svg>
+        <span class="nav-wordmark">Impulzia</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="../index.html#services">Notre expertise</a></li>
+        <li><a href="../realisations/index.html">Nos réalisations</a></li>
+        <li><a href="../index.html#tarifs">Formules &amp; Tarifs</a></li>
+      </ul>
+
+      <a href="../index.html#contact" class="nav-cta">Démarrer un projet</a>
+
+      <button class="nav-burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </nav>
+
+  <main id="contenu" class="cs">
+    <!--
+      MODÈLE D'ÉTUDE DE CAS IMPULZIA
+      1. Copier ce fichier dans realisations/[[slug]].html et remplacer chaque [[...]].
+      2. Captures : assets/realisations/[[dossier]]/ — desktop 1600×1000 (+ variante 900 px), mobile 780×1688 (+ variante 360 px), au format WebP.
+         Uniquement des captures réelles du site publié : une desktop et une mobile.
+      3. Lancer « python sync-layout.py --cta » pour insérer le CTA commun (ne jamais lancer la synchronisation sans option).
+      4. Ajouter la réalisation au catalogue realisations/index.html avec le même composant « device-pair ».
+      Structure : Hero · Aperçu desktop + mobile · Le projet · Notre intervention (4 points) · CTA commun · Footer.
+      Pas de section Résultat, pas de navigation entre réalisations, pas de galerie.
+    -->
+
+    <!-- 1 · HERO -->
+    <div class="works-top portfolio-list-hero">
+      <canvas id="particle-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow hero-glow--blue" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--teal" aria-hidden="true"></div>
+
+      <section class="cs-hero" aria-labelledby="cs-title">
+        <div class="container">
+          <nav class="cs-breadcrumb reveal" aria-label="Fil d’Ariane">
+            <ol>
+              <li><a href="../index.html">Accueil</a></li>
+              <li><a href="index.html">Nos réalisations</a></li>
+              <li aria-current="page">[[NOM DU PROJET]]</li>
+            </ol>
+          </nav>
+          <p class="section-tag reveal">Étude de cas · [[NOM DU PROJET]]</p>
+          <h1 id="cs-title" class="cs-title reveal delay-1">[[NOM DU PROJET]], [[accroche]] <span class="gradient-text">[[fin de l’accroche.]]</span></h1>
+          <div class="cs-hero-foot reveal delay-2">
+            <p class="cs-lead">[[Introduction courte : une ou deux phrases.]]</p>
+            <dl class="cs-facts">
+              <div><dt>Secteur</dt><dd>[[Secteur · Sous-secteur]]</dd></div>
+              <div><dt>Prestation</dt><dd>[[Prestation]]</dd></div>
+              <div><dt>Localisation</dt><dd>[[Ville]]</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2 · APERÇU DU SITE (desktop + mobile) -->
+    <section class="cs-showcase-section" aria-label="Aperçu du site [[NOM DU PROJET]] sur ordinateur et sur mobile">
+      <div class="container">
+        <div class="device-pair reveal">
+          <div class="frame frame--desktop layer layer--back" data-depth="-10">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame-url">[[domaine.com]]</span></div>
+            <img src="../assets/realisations/[[dossier]]/accueil-desktop.webp" srcset="../assets/realisations/[[dossier]]/accueil-desktop-900.webp 900w, ../assets/realisations/[[dossier]]/accueil-desktop.webp 1600w" sizes="(min-width: 1200px) 940px, 74vw" width="1600" height="1000" alt="Page d’accueil du site [[NOM DU PROJET]] sur ordinateur" decoding="async">
+          </div>
+          <div class="frame frame--phone layer layer--front" data-depth="18">
+            <img src="../assets/realisations/[[dossier]]/accueil-mobile-360.webp" srcset="../assets/realisations/[[dossier]]/accueil-mobile-360.webp 360w, ../assets/realisations/[[dossier]]/accueil-mobile.webp 780w" sizes="(min-width: 900px) 260px, 26vw" width="360" height="779" alt="Page d’accueil du site [[NOM DU PROJET]] sur smartphone" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · LE PROJET -->
+    <section class="cs-section" aria-labelledby="cs-project-title">
+      <div class="container cs-split">
+        <div class="cs-split-label reveal"><p class="section-tag">Le projet</p></div>
+        <div class="cs-split-body reveal delay-1">
+          <h2 id="cs-project-title" class="cs-h2">[[Titre du projet.]]</h2>
+          <p class="cs-text">[[Besoin initial et objectifs : 3 à 4 lignes maximum.]]</p>
+          <!-- Facultatif, uniquement si confirmé : <ul class="cs-stack" aria-label="Environnement technique"><li>…</li></ul> -->
+          <a class="cs-ext-link" href="[[https://domaine.com/]]" target="_blank" rel="noopener noreferrer">Découvrir le site [[NOM DU PROJET]] <span aria-hidden="true">↗</span><span class="visually-hidden"> (nouvel onglet)</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · NOTRE INTERVENTION -->
+    <section class="cs-section" aria-labelledby="cs-scope-title">
+      <div class="container">
+        <div class="cs-split cs-section-head reveal">
+          <div class="cs-split-label"><p class="section-tag">Notre intervention</p></div>
+          <h2 id="cs-scope-title" class="cs-h2 cs-split-body">Ce que nous avons conçu.</h2>
+        </div>
+        <ol class="cs-points">
+          <li class="cs-point reveal"><span class="cs-point-num" aria-hidden="true">01</span><h3>[[Point 1]]</h3><p>[[Une phrase.]]</p></li>
+          <li class="cs-point reveal delay-1"><span class="cs-point-num" aria-hidden="true">02</span><h3>[[Point 2]]</h3><p>[[Une phrase.]]</p></li>
+          <li class="cs-point reveal delay-2"><span class="cs-point-num" aria-hidden="true">03</span><h3>[[Point 3]]</h3><p>[[Une phrase.]]</p></li>
+          <li class="cs-point reveal delay-3"><span class="cs-point-num" aria-hidden="true">04</span><h3>[[Point 4]]</h3><p>[[Une phrase.]]</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5 · CTA COMMUN (rempli par « python sync-layout.py --cta ») -->
+    <section class="portfolio-cta-shared"></section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="../index.html#accueil" class="nav-logo footer-logo" aria-label="Impulzia — Retour en haut">
+            <svg width="42" height="42" viewBox="0 0 64 64" overflow="visible" aria-hidden="true">
+              <defs>
+                <linearGradient id="logo-footer" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#1A73E8"/>
+                  <stop offset="100%" stop-color="#00D4AA"/>
+                </linearGradient>
+              </defs>
+              <line x1="10" y1="54" x2="32" y2="34" stroke="url(#logo-footer)" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="32" y1="34" x2="54" y2="14" stroke="url(#logo-footer)" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="10" cy="54" r="6"  fill="#1A73E8"/>
+              <circle cx="32" cy="34" r="8"  fill="url(#logo-footer)"/>
+              <circle cx="54" cy="14" r="11" fill="#00D4AA"/>
+            </svg>
+            <span class="nav-wordmark">Impulzia</span>
+          </a>
+          <p class="footer-tagline">Le digital, au service de vos ambitions.</p>
+          <p class="footer-desc">Agence web spécialisée en création web, SEO et stratégie digitale pour les entreprises locales qui veulent imposer leur présence en ligne.</p>
+        </div>
+
+        <nav class="footer-links footer-main-links" aria-label="Navigation">
+          <h2 class="footer-heading">Navigation</h2>
+          <ul role="list">
+            <li><a href="../index.html#services">Notre expertise</a></li>
+            <li><a href="../realisations/index.html">Nos réalisations</a></li>
+            <li><a href="../index.html#tarifs">Formules &amp; Tarifs</a></li>
+            <li><a href="../index.html#contact">Nous contacter</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-contact">
+          <h2 class="footer-heading">Coordonnées</h2>
+          <ul role="list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.09 3.18 2 2 0 0 1 4.08 1h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.05 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.57 2.8.69A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+213556301886">+213 556 30 18 86</a></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><a href="mailto:contact.impulzia@gmail.com">contact.impulzia@gmail.com</a></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Thala-Allam, Tizi-Ouzou</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Impulzia. Tous droits réservés.</p>
+        <nav class="footer-legal-links" aria-label="Liens légaux"><a href="../mentions-legales.html">Mentions légales</a><a href="../politique-confidentialite.html">Politique de confidentialité</a></nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/realisations.js"></script>
+</body>
+</html>

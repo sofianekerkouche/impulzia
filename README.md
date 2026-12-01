@@ -23,3 +23,23 @@ Le header et le footer de la page d’accueil sont les références officielles 
 - `politique-confidentialite.html`
 
 Les deux pages sont liées depuis le pied de page. Certaines informations juridiques et pratiques de traitement restent à confirmer avant publication définitive, notamment l'identité juridique du responsable, les formalités applicables, la conservation des données et les éventuels transferts internationaux via les prestataires.
+
+
+## CTA commun du portfolio
+
+Le CTA final (« Et si le prochain projet était le vôtre ? ») et son réseau neuronal animé sont identiques sur toutes les pages du portfolio. Source unique : `components/portfolio-cta.html`, styles : `css/portfolio-cta.css`, animation : `initArticulatedNeuralNetwork()` dans `js/main.js`.
+
+Dans une page, placer `<section class="portfolio-cta-shared"></section>` à l'emplacement voulu, charger `css/portfolio-cta.css`, puis lancer :
+
+- `python sync-layout.py --cta` : synchronise uniquement le CTA (header et footer non modifiés) ;
+- `python sync-layout.py` : synchronise header, footer et CTA.
+
+Attention : le header de la page d'accueil et des pages légales diffère actuellement de `components/header.html` ; la synchronisation complète modifierait ces pages.
+
+## Modèle d'étude de cas
+
+Modèle prêt à copier : `components/etude-de-cas-modele.html` (header et footer inclus, repères `[[...]]` à remplacer). Structure : Hero textuel · Aperçu desktop + mobile · Le projet (avec lien vers le site publié) · Notre intervention (4 points) · CTA commun. Exemples : `realisations/tizipedia.html`, `realisations/ecole-maternelle-lila.html`. Styles : `css/etude-de-cas.css`.
+
+Aperçu des sites (catalogue et fiches) : composant `.device-pair` de `css/realisations.css`, une capture desktop et une capture mobile réelles, sans fond décoratif. Captures attendues dans `assets/realisations/<projet>/` : desktop 1600×1000 (+ 900 px), mobile 780×1688 (+ 360 px), en WebP.
+
+Après création d'une fiche : `python sync-layout.py --cta`. L'emplacement du CTA (`<section class="portfolio-cta-shared">`) doit commencer sa ligne.

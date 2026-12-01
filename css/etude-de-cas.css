@@ -1,0 +1,140 @@
+/* ═══════════════════════════════════════════════
+   IMPULZIA — Modèle d'étude de cas
+   Chargée après style.css, realisations.css (tokens .works-page,
+   cadres .frame*, hero étoilé .works-top) et portfolio-cta.css.
+
+   Structure de référence (voir realisations/tizipedia.html) :
+   1. Hero textuel · 2. Le site en images · 3. Le projet
+   4. Notre intervention (4 points) · 5. CTA commun
+   ═══════════════════════════════════════════════ */
+
+/* ── Fondations ────────────────────────────────── */
+.cs-section { padding: clamp(80px, 10vw, 128px) 0 0; }
+.cs-split {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+  gap: 16px 32px;
+}
+.cs-split-label .section-tag { margin: 12px 0 0; }
+.cs-section-head { margin-bottom: clamp(40px, 5vw, 60px); align-items: start; }
+.cs-h2 {
+  max-width: 22ch;
+  color: var(--w-ink);
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+.cs-text { max-width: 62ch; margin-top: clamp(20px, 2.5vw, 28px); color: var(--w-soft); font-size: clamp(1rem, 1.2vw, 1.08rem); line-height: 1.85; }
+
+.cs-caption { margin-top: 16px; max-width: 60ch; color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+
+/* ── 1 · Hero ──────────────────────────────────── */
+.cs-hero { position: relative; z-index: 1; padding: calc(var(--nav-h) + clamp(32px, 5vw, 64px)) 0 clamp(56px, 7vw, 96px); }
+.cs-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-bottom: clamp(32px, 5vw, 56px); list-style: none; color: var(--muted); font-size: 0.82rem; }
+.cs-breadcrumb li + li::before { content: "/"; margin-right: 10px; opacity: 0.5; }
+.cs-breadcrumb a { transition: color 0.3s var(--w-ease); }
+.cs-breadcrumb a:hover { color: var(--signal); }
+.cs-breadcrumb [aria-current] { color: var(--w-ink); }
+.cs-hero .section-tag { margin-bottom: 24px; }
+.cs-title {
+  max-width: 19ch;
+  color: var(--w-ink);
+  font-size: clamp(2.4rem, 5.4vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.cs-hero-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: end;
+  margin-top: clamp(32px, 4vw, 48px);
+}
+.cs-lead { max-width: 44ch; color: var(--w-soft); font-size: clamp(1.02rem, 1.3vw, 1.15rem); line-height: 1.75; }
+.cs-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--w-line); border-bottom: 1px solid var(--w-line); }
+.cs-facts div { padding: 16px 16px 16px 0; }
+.cs-facts dt { margin-bottom: 4px; color: var(--muted); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.cs-facts dd { color: var(--w-ink); font-size: 0.95rem; }
+
+/* ── 2 · Aperçu du site : composant .device-pair (realisations.css) ── */
+.cs-showcase-section { padding: 0 0 clamp(16px, 3vw, 32px); }
+
+/* ── 3 · Le projet ─────────────────────────────── */
+.cs-stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; list-style: none; }
+.cs-stack li {
+  padding: 7px 12px;
+  border: 1px solid rgba(132, 194, 235, 0.22);
+  border-radius: 3px;
+  color: var(--w-sky);
+  font-size: 0.8rem;
+}
+
+.cs-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(0, 212, 170, 0.45);
+  color: var(--w-ink);
+  font-family: var(--font-head);
+  font-weight: 600;
+  transition: color 0.3s var(--w-ease), border-color 0.3s var(--w-ease), gap 0.3s var(--w-ease);
+}
+.cs-ext-link:hover, .cs-ext-link:focus-visible { color: var(--signal); border-color: var(--signal); gap: 14px; }
+
+/* ── 4 · Notre intervention ────────────────────── */
+.cs-points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; border-top: 1px solid var(--w-line); }
+.cs-point { position: relative; padding: clamp(24px, 3vw, 36px) clamp(18px, 2vw, 28px) 8px 0; }
+.cs-point + .cs-point { padding-left: clamp(18px, 2vw, 28px); border-left: 1px solid var(--w-line); }
+.cs-point::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: 0;
+  width: 40px; height: 2px;
+  background: var(--grad);
+  transition: width 0.5s var(--w-ease);
+}
+.cs-point + .cs-point::before { left: clamp(18px, 2vw, 28px); }
+.cs-point:hover::before { width: 88px; }
+.cs-points { margin-bottom: clamp(72px, 9vw, 120px); }
+.cs-point-num {
+  display: block;
+  margin-bottom: 18px;
+  color: transparent;
+  font-family: var(--font-head);
+  font-size: clamp(2.4rem, 3.6vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  -webkit-text-stroke: 1px rgba(132, 194, 235, 0.5);
+}
+.cs-point h3 { margin-bottom: 10px; color: var(--w-ink); font-size: 1.2rem; letter-spacing: -0.02em; }
+.cs-point p { color: var(--w-soft); font-size: 0.95rem; line-height: 1.7; }
+
+/* ── Responsive ────────────────────────────────── */
+@media (max-width: 1024px) {
+  .cs-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-point:nth-child(3) { padding-left: 0; border-left: 0; }
+  .cs-point:nth-child(3)::before { left: 0; }
+  .cs-point:nth-child(n+3) { border-top: 1px solid var(--w-line); }
+}
+
+@media (max-width: 900px) {
+  .cs-split, .cs-hero-foot { grid-template-columns: 1fr; }
+  .cs-hero-foot { align-items: start; }
+}
+
+@media (max-width: 640px) {
+  .cs-title { font-size: clamp(2.1rem, 9.6vw, 2.8rem); }
+  .cs-facts { grid-template-columns: 1fr 1fr; }
+  .cs-facts div:last-child { grid-column: 1 / -1; padding-top: 0; }
+  .cs-points { grid-template-columns: 1fr; }
+  .cs-point, .cs-point + .cs-point { padding-left: 0; border-left: 0; }
+  .cs-point + .cs-point { border-top: 1px solid var(--w-line); }
+  .cs-point + .cs-point::before { left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-point::before, .cs-breadcrumb a, .cs-ext-link { transition: none; }
+}

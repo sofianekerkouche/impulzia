@@ -576,6 +576,9 @@ h1, h2, h3, h4, h5, h6 {
   transform-origin: 270px 80px;
   animation: pulse-ring-anim 2.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
 }
+@media (prefers-reduced-motion: reduce) {
+  .neural-pulse-ring { animation: none; }
+}
 @keyframes pulse-ring-anim {
   0% { transform: scale(0.7); opacity: 0.9; }
   60% { transform: scale(1.35); opacity: 0.2; }

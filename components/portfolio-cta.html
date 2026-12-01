@@ -1,0 +1,86 @@
+<section class="portfolio-cta-shared" aria-labelledby="portfolio-cta-title">
+      <!-- Composant commun : source unique components/portfolio-cta.html, synchronisée par « python sync-layout.py --cta » -->
+      <div class="container">
+        <div class="pcta reveal">
+          <div class="pcta-main">
+            <div class="pcta-head">
+              <p class="pcta-eyebrow">Et si le prochain projet était le vôtre&nbsp;?</p>
+              <span class="pcta-line" aria-hidden="true"></span>
+            </div>
+            <h2 id="portfolio-cta-title" class="pcta-title">Votre ambition mérite une présence digitale à sa hauteur.</h2>
+            <a class="btn btn--primary pcta-btn" href="#contact">Discutons de votre projet <span class="btn-arrow" aria-hidden="true">→</span></a>
+          </div>
+          <div class="pcta-visual" aria-hidden="true">
+            <svg class="hero-svg neural-articulated-svg" id="neural-svg" viewBox="0 0 360 360" fill="none" overflow="visible">
+            <defs>
+              <linearGradient id="neural-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#1A73E8"/>
+                <stop offset="100%" stop-color="#00D4AA"/>
+              </linearGradient>
+              <radialGradient id="node-glow-teal" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#00D4AA" stop-opacity="0.85"/>
+                <stop offset="45%" stop-color="#00D4AA" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#00D4AA" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="node-glow-blue" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#1A73E8" stop-opacity="0.85"/>
+                <stop offset="45%" stop-color="#1A73E8" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#1A73E8" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Articulated Synaptic Links -->
+            <g class="neural-links">
+              <!-- Secondary branches -->
+              <line id="link-d-b" x1="285" y1="230" x2="180" y2="180" stroke="rgba(26,115,232,0.35)" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+              <line id="link-e-b" x1="95" y1="100" x2="180" y2="180" stroke="rgba(0,212,170,0.35)" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+              <line id="link-e-c" x1="95" y1="100" x2="270" y2="80" stroke="rgba(0,212,170,0.2)" stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round"/>
+              
+              <!-- Primary trajectory links (Impulzia Logo backbone) -->
+              <line id="link-a-b" x1="75" y1="285" x2="180" y2="180" stroke="url(#neural-grad)" stroke-width="5" stroke-linecap="round"/>
+              <line id="link-b-c" x1="180" y1="180" x2="270" y2="80" stroke="url(#neural-grad)" stroke-width="5" stroke-linecap="round"/>
+            </g>
+
+            <!-- Synaptic light pulses -->
+            <circle id="pulse-1" r="5" fill="#00D4AA" opacity="0.95"/>
+            <circle id="pulse-2" r="4" fill="#1A73E8" opacity="0.9"/>
+
+            <!-- Concentric pulse ring around apex node -->
+            <circle id="ripple-c-ring" cx="270" cy="80" r="32" stroke="#00D4AA" stroke-width="1.5" stroke-opacity="0.4" fill="none" class="neural-pulse-ring"/>
+
+            <!-- Satellite Nodes (Articulated Synapses) -->
+            <g id="node-d" class="neural-node">
+              <circle cx="285" cy="230" r="16" fill="url(#node-glow-blue)"/>
+              <circle cx="285" cy="230" r="9" fill="#1A73E8" opacity="0.9"/>
+            </g>
+            <g id="node-e" class="neural-node">
+              <circle cx="95" cy="100" r="15" fill="url(#node-glow-teal)"/>
+              <circle cx="95" cy="100" r="8" fill="#00D4AA" opacity="0.9"/>
+            </g>
+
+            <!-- Primary 3 Impulzia Nodes -->
+            <!-- Node A (Impulse base) -->
+            <g id="node-a" class="neural-node">
+              <circle cx="75" cy="285" r="24" fill="url(#node-glow-blue)"/>
+              <circle cx="75" cy="285" r="13" fill="#1A73E8"/>
+              <circle cx="75" cy="285" r="5" fill="#FFFFFF" opacity="0.9"/>
+            </g>
+
+            <!-- Node B (Core joint) -->
+            <g id="node-b" class="neural-node">
+              <circle cx="180" cy="180" r="30" fill="url(#node-glow-blue)"/>
+              <circle cx="180" cy="180" r="18" fill="url(#neural-grad)"/>
+              <circle cx="180" cy="180" r="6" fill="#FFFFFF" opacity="0.95"/>
+            </g>
+
+            <!-- Node C (Signal apex) -->
+            <g id="node-c" class="neural-node">
+              <circle cx="270" cy="80" r="42" fill="url(#node-glow-teal)"/>
+              <circle cx="270" cy="80" r="23" fill="#00D4AA"/>
+              <circle cx="270" cy="80" r="8" fill="#FFFFFF"/>
+            </g>
+          </svg>
+          </div>
+        </div>
+      </div>
+    </section>

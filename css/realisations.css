@@ -1,0 +1,333 @@
+/* ═══════════════════════════════════════════════
+   IMPULZIA — Page « Nos réalisations »
+   Composition éditoriale, chargée après style.css.
+   Reprend les tokens du site (--abyss, --impulse, --signal,
+   polices, boutons, .reveal) et la palette de référence.
+   ═══════════════════════════════════════════════ */
+
+.works-page {
+  --w-ink:   #F3F5F2;   /* blanc minéral */
+  --w-soft:  #B7C4D3;
+  --w-sky:   #84C2EB;   /* bleu clair */
+  --w-turq:  #45A7CE;   /* turquoise */
+  --w-steel: #1F587D;   /* bleu secondaire */
+  --w-deep:  #081E3D;   /* bleu profond */
+  --w-line:  rgba(255, 255, 255, 0.09);
+  --w-radius: 6px;
+  --w-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  min-height: 100vh;
+  background: var(--abyss);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.works-page :focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; border-radius: 2px; }
+
+/* ── HERO + INTRO (fond continu) ───────────────── */
+.works-top {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, #0B172B 0%, #050C1A 72%);
+}
+.works-top::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(5, 12, 26, 0), var(--abyss));
+}
+
+.works-hero { position: relative; z-index: 1; padding: calc(var(--nav-h) + clamp(48px, 7vw, 96px)) 0 clamp(56px, 7vw, 96px); }
+.works-hero-grid { max-width: 980px; }
+.works-hero .section-tag { margin-bottom: 26px; }
+.works-hero-title {
+  color: var(--w-ink);
+  font-size: clamp(2.6rem, 6.5vw, 6.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+/* Deux lignes exactement : chaque ligne est insécable */
+.works-hero-line { display: block; white-space: nowrap; }
+
+
+/* Introduction */
+.works-intro { position: relative; z-index: 1; padding: 0 0 clamp(64px, 8vw, 104px); }
+.works-intro-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+  gap: 32px;
+  padding-top: clamp(28px, 4vw, 44px);
+  border-top: 1px solid var(--w-line);
+}
+.works-intro .section-tag { margin: 6px 0 0; align-self: start; }
+.works-intro-title {
+  max-width: 28ch;
+  color: var(--w-ink);
+  font-size: clamp(1.45rem, 2.7vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.works-intro-text { margin-top: 18px; color: var(--w-sky); font-size: 1.02rem; }
+
+/* ── LISTE DES RÉALISATIONS ────────────────────── */
+.works-list { padding: 0 0 clamp(80px, 10vw, 140px); }
+.works-list-inner { display: grid; gap: clamp(88px, 11vw, 160px); }
+
+.work {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(20px, 3vw, 40px);
+  align-items: center;
+}
+.work-body { min-width: 0; }
+.work > .work-body, .work > .device-pair { grid-row: 1; }
+.work > .device-pair { grid-column: 1 / 9; }
+.work > .work-body   { grid-column: 9 / 13; }
+.work--reverse > .device-pair { grid-column: 5 / 13; }
+.work--reverse > .work-body   { grid-column: 1 / 5; }
+.work-num {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  color: var(--signal);
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+.work-num > span:first-child::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 44px;
+  height: 1px;
+  margin-left: 14px;
+  background: var(--grad);
+}
+.work-badge {
+  padding: 4px 10px;
+  border: 1px solid rgba(132, 194, 235, 0.35);
+  border-radius: 3px;
+  color: var(--w-sky);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.work-title {
+  margin-bottom: 22px;
+  color: var(--w-ink);
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.work-title-sub {
+  display: block;
+  margin-top: 10px;
+  color: var(--w-sky);
+  font-size: 0.42em;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.work-meta {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 14px 0;
+  border-top: 1px solid var(--w-line);
+  border-bottom: 1px solid var(--w-line);
+}
+.work-meta div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.work-meta dt { color: var(--muted); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.work-meta dd { color: var(--w-ink); font-size: 0.9rem; }
+.work-desc { max-width: 46ch; color: var(--w-soft); line-height: 1.8; }
+
+.work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(0, 212, 170, 0.45);
+  color: var(--w-ink);
+  font-family: var(--font-head);
+  font-weight: 600;
+  transition: color 0.3s var(--w-ease), gap 0.3s var(--w-ease), border-color 0.3s var(--w-ease);
+}
+.work-link-arrow { transition: transform 0.3s var(--w-ease); }
+/* Lien étiré : toute la réalisation est cliquable, un seul arrêt clavier */
+.work-link:not(.work-link--pending)::after { content: ""; position: absolute; inset: 0; z-index: 4; }
+.work:hover .work-link, .work-link:focus-visible { color: var(--signal); border-color: var(--signal); }
+.work:hover .work-link-arrow, .work-link:focus-visible .work-link-arrow { transform: translateX(5px); }
+.work-link--pending { border-bottom-style: dashed; border-color: rgba(136, 153, 170, 0.5); color: var(--muted); font-weight: 500; cursor: default; }
+
+/* ── APERÇU DESKTOP + MOBILE (composant commun) ──
+   Catalogue et études de cas :
+   <div class="device-pair"> cadre desktop + cadre smartphone </div>
+   Aucun fond : les captures reposent sur le fond naturel de la page. */
+.device-pair {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.27fr);
+  gap: clamp(12px, 2.6vw, 40px);
+  align-items: end;
+  container-type: inline-size;
+}
+
+/* Couches de profondeur : --py est piloté au défilement par realisations.js,
+   « translate » sert au survol — les deux se combinent sans conflit. */
+.layer {
+  transform: translate3d(0, var(--py, 0px), 0);
+  transition: translate 0.7s var(--w-ease), box-shadow 0.7s var(--w-ease);
+  will-change: transform;
+}
+.work:hover .layer--front, .work:focus-within .layer--front, .device-pair:hover .layer--front { translate: 0 -8px; }
+.work:hover .layer--back,  .work:focus-within .layer--back,  .device-pair:hover .layer--back  { translate: 0 4px; }
+
+/* Cadres : barre de navigateur et contour de smartphone, rien de plus */
+.frame { position: relative; overflow: hidden; background: #0d1522; }
+.frame img { display: block; width: 100%; height: auto; }
+.frame--desktop {
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 60px -28px rgba(0, 0, 0, 0.75);
+}
+.frame-bar { display: flex; align-items: center; gap: 1cqi; height: 3.4cqi; min-height: 14px; padding: 0 1.6cqi; background: #EEF1F4; }
+.frame-bar i { width: 1cqi; height: 1cqi; min-width: 5px; min-height: 5px; border-radius: 50%; background: #C9D1DA; }
+.frame-url {
+  margin: 0 auto;
+  padding: 0.2cqi 1.5cqi;
+  border-radius: 3px;
+  background: #E2E7EC;
+  color: #5b6878;
+  font-size: max(8px, 1.1cqi);
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translateX(-2cqi);
+}
+.frame--phone {
+  padding: clamp(3px, 0.7cqi, 8px);
+  border-radius: clamp(12px, 2.5cqi, 30px);
+  background: #0A0F18;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 30px 60px -24px rgba(0, 0, 0, 0.8);
+}
+.frame--phone img { aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: clamp(9px, 1.9cqi, 23px); }
+
+/* Points clés (Tizipedia) */
+.work-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin-top: 22px;
+  list-style: none;
+}
+.work-points li { position: relative; padding-left: 16px; color: var(--w-soft); font-size: 0.84rem; line-height: 1.5; }
+.work-points li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: var(--w-turq); }
+
+/* ── NOTRE APPROCHE ────────────────────────────── */
+.works-approach {
+  position: relative;
+  padding: clamp(8px, 2vw, 24px) 0 clamp(80px, 9vw, 120px);
+}
+.approach-head {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+  gap: 32px;
+  margin-bottom: clamp(44px, 6vw, 80px);
+}
+.approach-head .section-tag { margin: 10px 0 0; align-self: start; }
+.approach-title { max-width: 20ch; color: var(--w-ink); font-size: clamp(1.9rem, 3.6vw, 3rem); letter-spacing: -0.045em; }
+.approach-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 44px);
+  list-style: none;
+}
+.approach-steps::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 12px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--impulse), var(--signal));
+  opacity: 0.45;
+}
+.approach-step { position: relative; }
+/* Nœuds croissants : clin d'œil au logo Impulzia */
+.approach-node { display: grid; place-items: center; height: 24px; margin-bottom: 30px; }
+.approach-node::before { content: ""; width: var(--s, 11px); height: var(--s, 11px); border-radius: 50%; background: var(--impulse); box-shadow: 0 0 0 5px var(--abyss); }
+.approach-step:nth-child(1) .approach-node { --s: 11px; justify-items: start; }
+.approach-step:nth-child(2) .approach-node { --s: 14px; justify-items: start; }
+.approach-step:nth-child(3) .approach-node { --s: 17px; justify-items: start; }
+.approach-step:nth-child(4) .approach-node { --s: 22px; justify-items: start; }
+.approach-step:nth-child(2) .approach-node::before { background: linear-gradient(135deg, var(--impulse), var(--signal)); }
+.approach-step:nth-child(3) .approach-node::before { background: linear-gradient(135deg, #1A9BD8, var(--signal)); }
+.approach-step:nth-child(4) .approach-node::before { background: var(--signal); box-shadow: 0 0 0 5px var(--abyss), 0 0 16px rgba(0, 212, 170, 0.7); }
+.approach-num {
+  display: block;
+  margin-bottom: 18px;
+  color: transparent;
+  font-family: var(--font-head);
+  font-size: clamp(2.6rem, 4vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  -webkit-text-stroke: 1px rgba(132, 194, 235, 0.5);
+}
+.approach-step h3 { margin-bottom: 10px; color: var(--w-ink); font-size: 1.3rem; letter-spacing: -0.02em; }
+.approach-step p { max-width: 28ch; color: var(--w-soft); font-size: 0.95rem; line-height: 1.7; }
+
+/* ── RESPONSIVE ────────────────────────────────── */
+@media (min-width: 1440px) {
+  .works-page .container { max-width: 1280px; }
+}
+
+@media (max-width: 900px) {
+  .works-hero-title { font-size: clamp(2.3rem, 7.4vw, 4.2rem); }
+  .works-intro-inner, .approach-head { grid-template-columns: 1fr; gap: 16px; }
+
+  .work { grid-template-columns: 1fr; row-gap: 32px; }
+  .work > .device-pair, .work > .work-body { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  .work > .device-pair { order: -1; }
+
+  .approach-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
+  .approach-steps::before { display: none; }
+  .approach-node { margin-bottom: 18px; }
+}
+
+@media (max-width: 640px) {
+  .works-hero { padding-bottom: 40px; }
+  .works-hero-title { font-size: clamp(2rem, 13vw, 3.4rem); }
+
+  .work-points { grid-template-columns: 1fr; }
+  .work-meta div { grid-template-columns: 84px minmax(0, 1fr); }
+  .device-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 0.3fr); gap: 10px; }
+
+  .approach-steps { grid-template-columns: 1fr; row-gap: 36px; padding-left: 34px; }
+  .approach-steps::before { display: block; left: 11px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; background: linear-gradient(180deg, var(--impulse), var(--signal)); }
+  .approach-node { position: absolute; left: -34px; top: 0; width: 24px; margin: 0; justify-items: center !important; }
+  .approach-num { font-size: 2.4rem; margin-bottom: 10px; }
+
+}
+
+/* ── MOUVEMENT RÉDUIT ──────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .works-page .reveal { opacity: 1; transform: none; transition: none; }
+  .layer { transform: none; transition: none; will-change: auto; }
+  .work:hover .layer--front, .work:hover .layer--back,
+  .work:focus-within .layer--front, .work:focus-within .layer--back,
+  .device-pair:hover .layer--front, .device-pair:hover .layer--back { translate: none; }
+  .work-link, .work-link-arrow { transition: none; }
+}

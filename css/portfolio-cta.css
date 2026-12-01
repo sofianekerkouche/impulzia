@@ -1,0 +1,87 @@
+/* ═══════════════════════════════════════════════
+   IMPULZIA — CTA commun du portfolio
+   Markup : components/portfolio-cta.html
+   (synchronisé par « python sync-layout.py --cta »)
+   Animation du réseau : initArticulatedNeuralNetwork() dans js/main.js
+   Section éditoriale sur le fond de la page : aucun panneau, aucun fond.
+   ═══════════════════════════════════════════════ */
+
+.portfolio-cta-shared {
+  position: relative;
+  padding: clamp(80px, 10vw, 136px) 0 clamp(80px, 10vw, 128px);
+  background: transparent;
+}
+
+/* Deux colonnes : message à gauche, réseau neuronal à droite */
+.pcta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.56fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+
+/* ── Colonne gauche ── */
+.pcta-main { min-width: 0; }
+.pcta-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+.pcta-eyebrow {
+  flex: 0 1 auto;
+  color: var(--signal, #00D4AA);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.pcta-line {
+  flex: 1 1 40px;
+  min-width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(0, 212, 170, 0.55) 0%, rgba(132, 194, 235, 0.28) 45%, rgba(26, 115, 232, 0.08) 100%);
+}
+.pcta-title {
+  max-width: 15ch;
+  color: #F3F5F2;
+  font-family: var(--font-head, 'Space Grotesk', sans-serif);
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.pcta-btn {
+  margin-top: clamp(28px, 3.2vw, 40px);
+  padding: 16px 28px;
+  font-size: 1rem;
+}
+
+/* ── Colonne droite : réseau neuronal articulé ── */
+.pcta-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.pcta-visual .neural-articulated-svg {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  overflow: visible;
+}
+
+/* ── Tablette ── */
+@media (max-width: 900px) {
+  .pcta { grid-template-columns: minmax(0, 1fr) minmax(180px, 0.45fr); gap: 32px; }
+}
+
+/* ── Mobile : eyebrow, titre, bouton, puis réseau en signature ── */
+@media (max-width: 640px) {
+  .portfolio-cta-shared { padding-top: 64px; }
+  .pcta { grid-template-columns: 1fr; gap: 28px; }
+  .pcta-title { font-size: clamp(2.1rem, 9.6vw, 2.8rem); }
+  .pcta-btn { width: 100%; justify-content: center; }
+  .pcta-visual { justify-content: flex-end; }
+  .pcta-visual .neural-articulated-svg { width: 150px; }
+}

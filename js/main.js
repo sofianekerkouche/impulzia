@@ -704,6 +704,7 @@
 (function initArticulatedNeuralNetwork() {
   const svgs = document.querySelectorAll('.neural-articulated-svg');
   if (!svgs.length) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   svgs.forEach((svg) => {
     const get = (id) => svg.querySelector(`[id$="${id}"]`);
@@ -764,9 +765,14 @@
           pulse2.setAttribute('cx', px2); pulse2.setAttribute('cy', py2);
         }
       }
-      requestAnimationFrame(frame);
+      // prefers-reduced-motion: the first frame draws a static pose, then the loop stops.
+      if (!reduceMotion.matches) requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
+    // Resume the animation if the user turns reduced motion off.
+    const onMotionChange = (e) => { if (!e.matches) requestAnimationFrame(frame); };
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', onMotionChange);
+    else if (reduceMotion.addListener) reduceMotion.addListener(onMotionChange);
   });
 })();
 
