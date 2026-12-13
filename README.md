@@ -10,12 +10,19 @@ Version de travail issue de V22, avec une section Réalisations étendue. L’ar
 Les captures issues du ZIP fourni ont été optimisées en WebP et rangées dans `assets/realisations/`. Les textes ne revendiquent aucun résultat chiffré. Les éléments du rebranding qui n’étaient pas explicitement confirmés ne sont pas détaillés.
 
 ## Prévisualisation
-Ouvrir `index.html` dans un navigateur. Pour des URLs locales fiables, lancer un serveur statique depuis ce dossier.
+Lancer `npx serve` depuis ce dossier, puis ouvrir l'adresse indiquée. Les liens sont absolus et sans extension : ouvrir directement les fichiers, ou utiliser `python -m http.server`, ne permet pas de naviguer entre les pages.
+
+## URL et référencement
+
+- URL publiques sans extension (comportement de Cloudflare Pages, qui redirige `page.html` vers `page` en 308) : `/`, `/realisations/`, `/realisations/tizipedia`, `/mentions-legales`.
+- Liens internes, `canonical`, `og:url`, données structurées et `sitemap.xml` utilisent toujours cette forme finale, jamais `.html`.
+- `404.html` est servie avec un statut 404 pour toute adresse inconnue. La supprimer ferait réapparaître l'accueil en 200.
+- Toute nouvelle page indexable est à ajouter à `sitemap.xml`.
 
 
 ## Header et footer communs
 
-Le header et le footer de la page d’accueil sont les références officielles du site. Ils sont conservés comme sources uniques dans `components/header.html` et `components/footer.html`. Pour les modifier, édite uniquement ces deux fichiers puis exécute `python sync-layout.py` depuis le dossier `impulzia` : le script synchronise toutes les pages HTML et adapte les liens internes à leur emplacement. Pour toute nouvelle page HTML, lance ce script après sa création afin qu’elle récupère exactement le même header et footer.
+Le header et le footer de la page d’accueil sont les références officielles du site. Ils sont conservés comme sources uniques dans `components/header.html` et `components/footer.html`. Pour les modifier, édite uniquement ces deux fichiers puis exécute `python sync-layout.py` depuis le dossier `impulzia` : le script synchronise toutes les pages HTML (liens internes absolus). Pour toute nouvelle page HTML, lance ce script après sa création afin qu’elle récupère exactement le même header et footer.
 
 
 ## Pages légales (version de travail)
@@ -41,8 +48,6 @@ Attention : le header de la page d'accueil et des pages légales diffère actuel
 Modèle prêt à copier : `components/etude-de-cas-modele.html` (header et footer inclus, repères `[[...]]` à remplacer). Structure : Hero textuel · Aperçu desktop + mobile · Le projet (avec lien vers le site publié) · Notre intervention (4 points) · CTA commun. Exemples : `realisations/tizipedia.html`, `realisations/ecole-maternelle-lila.html`. Styles : `css/etude-de-cas.css`.
 
 Aperçu des sites (catalogue et fiches) : composant `.device-pair` de `css/realisations.css`, une capture desktop et une capture mobile réelles, sans fond décoratif. Captures attendues dans `assets/realisations/<projet>/` : desktop 1600×1000 (+ 900 px), mobile 780×1688 (+ 360 px), en WebP.
-
-Section facultative « Le site en détail » (`.cs-detail`, entre l'intervention et le CTA) : trois captures desktop réelles et légendées, 1600×1000 (+ 900 px). Exemples : `realisations/djurdjura-psy.html`, `realisations/dr-gourari.html`.
 
 Ordre du catalogue : du projet le plus récent au plus ancien. En cas d'ajout, mettre à jour la numérotation, le badge « Nouvelle réalisation » et la liste JSON-LD de `realisations/index.html`.
 

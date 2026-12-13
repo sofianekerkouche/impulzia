@@ -5,8 +5,7 @@
 
    Structure de référence (voir realisations/tizipedia.html) :
    1. Hero textuel · 2. Le site en images · 3. Le projet
-   4. Notre intervention (4 points) · 5. Le site en détail
-   (facultatif, voir realisations/djurdjura-psy.html) · 6. CTA commun
+   4. Notre intervention (4 points) · 5. CTA commun
    ═══════════════════════════════════════════════ */
 
 /* ── Fondations ────────────────────────────────── */
@@ -113,13 +112,6 @@
 .cs-point h3 { margin-bottom: 10px; color: var(--w-ink); font-size: 1.2rem; letter-spacing: -0.02em; }
 .cs-point p { color: var(--w-soft); font-size: 0.95rem; line-height: 1.7; }
 
-/* ── 5 · Le site en détail (facultatif) ────────── */
-.cs-detail { padding-top: 0; padding-bottom: clamp(72px, 9vw, 120px); }
-.cs-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 48px) clamp(16px, 2.2vw, 24px); }
-.cs-shot { min-width: 0; container-type: inline-size; }
-.cs-shot:first-child { grid-column: 1 / -1; }
-.cs-detail-end { grid-column: 2; margin-top: clamp(40px, 5vw, 64px); }
-
 /* ── Responsive ────────────────────────────────── */
 @media (max-width: 1024px) {
   .cs-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -131,7 +123,6 @@
 @media (max-width: 900px) {
   .cs-split, .cs-hero-foot { grid-template-columns: 1fr; }
   .cs-hero-foot { align-items: start; }
-  .cs-detail-end { grid-column: 1; }
 }
 
 @media (max-width: 640px) {
@@ -139,7 +130,6 @@
   .cs-facts { grid-template-columns: 1fr 1fr; }
   .cs-facts div:last-child { grid-column: 1 / -1; padding-top: 0; }
   .cs-points { grid-template-columns: 1fr; }
-  .cs-shots { grid-template-columns: 1fr; }
   .cs-point, .cs-point + .cs-point { padding-left: 0; border-left: 0; }
   .cs-point + .cs-point { border-top: 1px solid var(--w-line); }
   .cs-point + .cs-point::before { left: 0; }

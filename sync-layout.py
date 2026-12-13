@@ -20,15 +20,9 @@ FOOTER = (ROOT / "components" / "footer.html").read_text(encoding=ENC)
 PORTFOLIO_CTA = (ROOT / "components" / "portfolio-cta.html").read_text(encoding=ENC)
 
 
-def for_page(fragment, page):
-    depth = len(page.relative_to(ROOT).parts) - 1
-    prefix = "../" * depth
-    fragment = fragment.replace('href="#accueil"', f'href="{prefix}index.html#accueil"')
-    fragment = fragment.replace('href="#services"', f'href="{prefix}index.html#services"')
-    fragment = fragment.replace('href="realisations/index.html"', f'href="{prefix}realisations/index.html"')
-    fragment = fragment.replace('href="#tarifs"', f'href="{prefix}index.html#tarifs"')
-    fragment = fragment.replace('href="#contact"', f'href="{prefix}index.html#contact"')
-    return fragment
+def for_page(fragment):
+    """Section links become root-absolute: identical on every page, at any depth (404 included)."""
+    return re.sub(r'href="(#(?:accueil|services|tarifs|contact))"', r'href="/\1"', fragment)
 
 
 CTA_ONLY = "--cta" in sys.argv[1:]
@@ -38,9 +32,9 @@ for page in sorted(ROOT.rglob("*.html")):
         continue
     with open(page, encoding=ENC, newline="") as f:  # keep original line endings
         html = f.read()
-    nav = for_page(HEADER, page)
-    footer = for_page(FOOTER, page)
-    cta = for_page(PORTFOLIO_CTA, page).strip()
+    nav = for_page(HEADER)
+    footer = for_page(FOOTER)
+    cta = for_page(PORTFOLIO_CTA).strip()
     original = html
     if not CTA_ONLY:
         html = re.sub(r'<nav id="navbar"[\s\S]*?</nav>', lambda _: nav, html, count=1)

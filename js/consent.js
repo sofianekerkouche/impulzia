@@ -29,8 +29,8 @@
      (fonctionne depuis la racine comme depuis /realisations/). */
   var scriptSrc = (document.currentScript && document.currentScript.src) || '';
   var POLICY_URL = scriptSrc
-    ? new URL('../politique-confidentialite.html', scriptSrc).href
-    : '/politique-confidentialite.html';
+    ? new URL('../politique-confidentialite', scriptSrc).href
+    : '/politique-confidentialite';
 
   /* ── 1. Stockage du choix ───────────────────── */
   var memoryConsent = null; // repli si localStorage est indisponible
