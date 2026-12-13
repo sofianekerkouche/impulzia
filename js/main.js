@@ -659,6 +659,9 @@
         'Votre message a bien été envoyé ! Nous reviendrons vers vous rapidement.';
 
       form.reset();
+
+      // Envoi confirmé par Web3Forms : signale un Lead (géré par js/consent.js, sous réserve de consentement).
+      document.dispatchEvent(new CustomEvent('impulzia:lead'));
     } catch (error) {
       status.className = 'form-status is-error';
       status.textContent =

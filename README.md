@@ -42,4 +42,8 @@ Modèle prêt à copier : `components/etude-de-cas-modele.html` (header et foote
 
 Aperçu des sites (catalogue et fiches) : composant `.device-pair` de `css/realisations.css`, une capture desktop et une capture mobile réelles, sans fond décoratif. Captures attendues dans `assets/realisations/<projet>/` : desktop 1600×1000 (+ 900 px), mobile 780×1688 (+ 360 px), en WebP.
 
+Section facultative « Le site en détail » (`.cs-detail`, entre l'intervention et le CTA) : trois captures desktop réelles et légendées, 1600×1000 (+ 900 px). Exemples : `realisations/djurdjura-psy.html`, `realisations/dr-gourari.html`.
+
+Ordre du catalogue : du projet le plus récent au plus ancien. En cas d'ajout, mettre à jour la numérotation, le badge « Nouvelle réalisation » et la liste JSON-LD de `realisations/index.html`.
+
 Après création d'une fiche : `python sync-layout.py --cta`. L'emplacement du CTA (`<section class="portfolio-cta-shared">`) doit commencer sa ligne.
