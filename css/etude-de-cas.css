@@ -83,10 +83,6 @@
 }
 .cs-ext-link:hover, .cs-ext-link:focus-visible { color: var(--signal); border-color: var(--signal); gap: 14px; }
 
-/* Vues complémentaires du projet (facultatif, voir realisations/laboratoire-ghanes.html) */
-.cs-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 48px) clamp(16px, 2.2vw, 24px); margin-top: clamp(48px, 6vw, 80px); }
-.cs-view { min-width: 0; container-type: inline-size; }
-
 /* ── 4 · Notre intervention ────────────────────── */
 .cs-points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; border-top: 1px solid var(--w-line); }
 .cs-point { position: relative; padding: clamp(24px, 3vw, 36px) clamp(18px, 2vw, 28px) 8px 0; }
@@ -134,7 +130,6 @@
   .cs-facts { grid-template-columns: 1fr 1fr; }
   .cs-facts div:last-child { grid-column: 1 / -1; padding-top: 0; }
   .cs-points { grid-template-columns: 1fr; }
-  .cs-views { grid-template-columns: 1fr; }
   .cs-point, .cs-point + .cs-point { padding-left: 0; border-left: 0; }
   .cs-point + .cs-point { border-top: 1px solid var(--w-line); }
   .cs-point + .cs-point::before { left: 0; }
