@@ -72,6 +72,7 @@
 
   const buttons = Array.from(bar.querySelectorAll('.works-filter'));
   const works = Array.from(list.querySelectorAll('.work[data-sector]'));
+  const empty = list.querySelector('.works-empty');
   const status = document.querySelector('.works-filters-status');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const matching = (filter) => works.filter((work) => filter === 'all' || work.dataset.sector === filter);
@@ -83,6 +84,7 @@
       work.hidden = !shown.includes(work);
       work.classList.add('visible'); // plus d'apparition au défilement après un filtrage
     });
+    empty.hidden = shown.length > 0;
     list.classList.remove('is-switching');
     status.textContent = shown.length + (shown.length > 1 ? ' projets affichés' : ' projet affiché');
     window.dispatchEvent(new Event('scroll')); // recale la profondeur des visuels
