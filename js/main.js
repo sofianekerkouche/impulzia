@@ -5,111 +5,159 @@
 'use strict';
 
 /* ══════════════════════════════════════════════
-   1. PARTICLE CANVAS — Hero background
+   1. PARTICLE CANVAS — Hero, portfolio and Contact backgrounds
+   Colors come from the --net-* roles (css/style.css), read again whenever
+   data-theme changes. Where --net-text-fade is above 0 (LIGHT), the drawing
+   fades softly behind the text.
    ══════════════════════════════════════════════ */
 (function initCosmicConstellations() {
-  const canvas = document.getElementById('particle-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const isPortfolioIntro = !!canvas.closest('.portfolio-list-hero') || !!canvas.closest('.case-detail-main');
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const repaints = []; // one per canvas
+  let colors;
 
-  let stars = [];
-  let nodes = [];
-  let shootingStars = [];
-  let animId;
-  let W, H;
-  let mouse = { x: -1000, y: -1000, active: false };
-
-  function resize() {
-    W = canvas.width  = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
+  function readColors() {
+    const css = getComputedStyle(root);
+    const rgb = (name) => css.getPropertyValue('--net-' + name).split(',').map(Number);
+    const num = (name) => parseFloat(css.getPropertyValue('--net-' + name));
+    colors = {
+      nodeFrom: rgb('node-from'), nodeTo: rgb('node-to'),
+      lineFrom: rgb('line-from'), lineTo: rgb('line-to'),
+      star: rgb('star'), starBlue: rgb('star-blue'), starTeal: rgb('star-teal'),
+      lineOpacity: num('line-opacity'), mouseOpacity: num('mouse-opacity'),
+      nodeOpacity: num('node-opacity'), haloOpacity: num('halo-opacity'),
+      starOpacity: num('star-opacity'), textFade: num('text-fade'),
+    };
   }
 
-  function lerp(a, b, t) { return a + (b - a) * t; }
+  function start(canvas) {
+    const ctx = canvas.getContext('2d');
+    const isPortfolioIntro = !!canvas.closest('.portfolio-list-hero') || !!canvas.closest('.case-detail-main');
 
-  function getGradientColor(t, alpha) {
-    // #1A73E8 (26, 115, 232) → #00D4AA (0, 212, 170)
-    const r = Math.round(lerp(26,   0,  t));
-    const g = Math.round(lerp(115, 212, t));
-    const b = Math.round(lerp(232, 170, t));
-    return `rgba(${r},${g},${b},${alpha})`;
-  }
+    let stars = [];
+    let nodes = [];
+    let shootingStars = [];
+    let animId;
+    let W, H;
+    let mouse = { x: -1000, y: -1000, active: false };
 
-  function initUniverse() {
-    // 1. Distant twinkling stars (deep space background)
-    stars = [];
-    const starCount = Math.min(Math.floor((W * H) / (isPortfolioIntro ? 22000 : 9000)), isPortfolioIntro ? 38 : 110);
-    for (let i = 0; i < starCount; i++) {
-      const isCyan = Math.random() < 0.25;
-      const isBlue = Math.random() < 0.25;
-      stars.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        size: Math.random() * 1.5 + 0.6,
-        baseAlpha: Math.random() * 0.45 + 0.2,
-        twinkleSpeed: Math.random() * 0.025 + 0.01,
-        twinklePhase: Math.random() * Math.PI * 2,
-        color: isCyan ? '0,212,170' : (isBlue ? '120,180,255' : '255,255,255'),
-        vx: (Math.random() - 0.5) * 0.08,
-        vy: (Math.random() - 0.5) * 0.08,
-      });
+    function resize() {
+      W = canvas.width  = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
     }
 
-    // 2. Constellation nodes (prominent interconnected cosmic web)
-    nodes = [];
-    const nodeCount = Math.min(Math.floor((W * H) / (isPortfolioIntro ? 32000 : 12000)), isPortfolioIntro ? 24 : 75);
-    for (let i = 0; i < nodeCount; i++) {
-      nodes.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        size: Math.random() * 2.4 + 1.2,
-        isMajor: Math.random() < 0.35, // larger stars with halo
-      });
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function mix(from, to, t, alpha) {
+      const [r, g, b] = from.map((v, i) => Math.round(lerp(v, to[i], t)));
+      return `rgba(${r},${g},${b},${alpha})`;
     }
-  }
 
-  const MAX_DIST = isPortfolioIntro ? 125 : 175; // Keep portfolio connections sparse and subtle
-  let time = 0;
-
-  function addShootingStar() {
-    if (!isPortfolioIntro && Math.random() < 0.008 && shootingStars.length < 2) {
-      shootingStars.push({
-        x: Math.random() * W * 0.7,
-        y: Math.random() * H * 0.3,
-        len: Math.random() * 90 + 50,
-        speed: Math.random() * 6 + 7,
-        angle: Math.PI / 4 + (Math.random() - 0.5) * 0.2,
-        opacity: 0.85,
-        life: 0,
-        maxLife: Math.random() * 35 + 25,
-      });
+    // Soft shape of every text line above the canvas, rebuilt only when needed.
+    let textMask = null;
+    function buildTextMask() {
+      const mask = document.createElement('canvas');
+      mask.width = W;
+      mask.height = H;
+      const m = mask.getContext('2d');
+      const box = canvas.getBoundingClientRect();
+      const range = document.createRange();
+      const FAR = W + 4000; // only the blurred shadow of each shape lands on the mask
+      m.shadowColor = '#000';
+      m.shadowBlur = 26;
+      m.shadowOffsetX = FAR;
+      const addTexts = (el, left, top) => {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          if (!walker.currentNode.data.trim()) continue;
+          range.selectNodeContents(walker.currentNode);
+          for (const r of range.getClientRects()) {
+            if (r.width > 1) m.fillRect(r.left - left - 10 - FAR, r.top - top - 6, r.width + 20, r.height + 12);
+          }
+        }
+      };
+      addTexts(canvas.parentElement, box.left, box.top);
+      // The header is transparent at the top of the page, right above the first canvas.
+      const navbar = document.getElementById('navbar');
+      if (navbar && canvas.id === 'particle-canvas') addTexts(navbar, 0, 0);
+      return mask;
     }
-  }
 
-  let isVisible = true;
-  const observer = new IntersectionObserver((entries) => {
-    isVisible = entries[0].isIntersecting;
-  }, { threshold: 0.1 });
-  observer.observe(canvas);
+    function initUniverse() {
+      // 1. Distant twinkling stars (deep space background)
+      stars = [];
+      const starCount = Math.min(Math.floor((W * H) / (isPortfolioIntro ? 22000 : 9000)), isPortfolioIntro ? 38 : 110);
+      for (let i = 0; i < starCount; i++) {
+        const isCyan = Math.random() < 0.25;
+        const isBlue = Math.random() < 0.25;
+        stars.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          size: Math.random() * 1.5 + 0.6,
+          baseAlpha: Math.random() * 0.45 + 0.2,
+          twinkleSpeed: Math.random() * 0.025 + 0.01,
+          twinklePhase: Math.random() * Math.PI * 2,
+          tone: isCyan ? 'starTeal' : (isBlue ? 'starBlue' : 'star'),
+          vx: (Math.random() - 0.5) * 0.08,
+          vy: (Math.random() - 0.5) * 0.08,
+        });
+      }
 
-  function draw() {
-    if (isVisible) {
+      // 2. Constellation nodes (prominent interconnected cosmic web)
+      nodes = [];
+      const nodeCount = Math.min(Math.floor((W * H) / (isPortfolioIntro ? 32000 : 12000)), isPortfolioIntro ? 24 : 75);
+      for (let i = 0; i < nodeCount; i++) {
+        nodes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          size: Math.random() * 2.4 + 1.2,
+          isMajor: Math.random() < 0.35, // larger stars with halo
+        });
+      }
+    }
+
+    const MAX_DIST = isPortfolioIntro ? 125 : 175; // Keep portfolio connections sparse and subtle
+    let time = 0;
+
+    function addShootingStar() {
+      if (!isPortfolioIntro && Math.random() < 0.008 && shootingStars.length < 2) {
+        shootingStars.push({
+          x: Math.random() * W * 0.7,
+          y: Math.random() * H * 0.3,
+          len: Math.random() * 90 + 50,
+          speed: Math.random() * 6 + 7,
+          angle: Math.PI / 4 + (Math.random() - 0.5) * 0.2,
+          opacity: 0.85,
+          life: 0,
+          maxLife: Math.random() * 35 + 25,
+        });
+      }
+    }
+
+    let isVisible = true;
+    const observer = new IntersectionObserver((entries) => {
+      isVisible = entries[0].isIntersecting;
+    }, { threshold: 0.1 });
+    observer.observe(canvas);
+
+    function paint() {
       ctx.clearRect(0, 0, W, H);
-      time += 0.02;
+      const step = reduceMotion.matches ? 0 : 1; // 0: redraw the same still image
+      time += 0.02 * step;
 
       // ── Draw Distant Twinkling Stars ──
       for (const s of stars) {
-        s.twinklePhase += s.twinkleSpeed;
+        s.twinklePhase += s.twinkleSpeed * step;
         const alpha = Math.max(0.1, s.baseAlpha + Math.sin(s.twinklePhase) * 0.35);
-        ctx.fillStyle = `rgba(${s.color},${alpha})`;
+        ctx.fillStyle = `rgba(${colors[s.tone]},${alpha * colors.starOpacity})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
         ctx.fill();
 
-        s.x += s.vx;
-        s.y += s.vy;
+        s.x += s.vx * step;
+        s.y += s.vy * step;
         if (s.x < 0) s.x = W; else if (s.x > W) s.x = 0;
         if (s.y < 0) s.y = H; else if (s.y > H) s.y = 0;
       }
@@ -122,12 +170,12 @@
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist >= MAX_DIST) continue;
 
-          // Enhanced visibility alpha (up to 0.34)
+          // Closer nodes, stronger line
           const normDist = 1 - dist / MAX_DIST;
-          const alpha    = normDist * 0.34;
+          const alpha    = normDist * colors.lineOpacity;
           const t        = (nodes[i].x + nodes[j].x) / (2 * W);
 
-          ctx.strokeStyle = getGradientColor(t, alpha);
+          ctx.strokeStyle = mix(colors.lineFrom, colors.lineTo, t, alpha);
           ctx.lineWidth   = normDist * 1.3 + 0.4;
           ctx.beginPath();
           ctx.moveTo(nodes[i].x, nodes[i].y);
@@ -141,8 +189,8 @@
           const mdy = nodes[i].y - mouse.y;
           const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
           if (mdist < 180) {
-            const malpha = (1 - mdist / 180) * 0.42;
-            ctx.strokeStyle = `rgba(0, 212, 170, ${malpha})`;
+            const malpha = (1 - mdist / 180) * colors.mouseOpacity;
+            ctx.strokeStyle = `rgba(${colors.nodeTo},${malpha})`;
             ctx.lineWidth = 1.2;
             ctx.beginPath();
             ctx.moveTo(nodes[i].x, nodes[i].y);
@@ -159,8 +207,8 @@
         // Halo for major stars
         if (n.isMajor) {
           const glowGrad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.size * 3.8);
-          glowGrad.addColorStop(0, getGradientColor(t, 0.4));
-          glowGrad.addColorStop(1, 'rgba(0, 212, 170, 0)');
+          glowGrad.addColorStop(0, mix(colors.nodeFrom, colors.nodeTo, t, colors.haloOpacity));
+          glowGrad.addColorStop(1, `rgba(${colors.nodeTo},0)`);
           ctx.fillStyle = glowGrad;
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.size * 3.8, 0, Math.PI * 2);
@@ -168,28 +216,29 @@
         }
 
         // Star core
-        ctx.fillStyle = getGradientColor(t, 0.9);
+        ctx.fillStyle = mix(colors.nodeFrom, colors.nodeTo, t, colors.nodeOpacity);
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.size, 0, Math.PI * 2);
         ctx.fill();
 
         // Move nodes
-        n.x += n.vx;
-        n.y += n.vy;
+        n.x += n.vx * step;
+        n.y += n.vy * step;
         if (n.x < -15 || n.x > W + 15) n.vx *= -1;
         if (n.y < -15 || n.y > H + 15) n.vy *= -1;
       }
 
       // ── Draw Rare Shooting Stars ──
-      addShootingStar();
+      if (step) addShootingStar();
+      else shootingStars = [];
       for (let i = shootingStars.length - 1; i >= 0; i--) {
         const ss = shootingStars[i];
         const tailX = ss.x - Math.cos(ss.angle) * ss.len;
         const tailY = ss.y - Math.sin(ss.angle) * ss.len;
 
         const streak = ctx.createLinearGradient(tailX, tailY, ss.x, ss.y);
-        streak.addColorStop(0, 'rgba(0, 212, 170, 0)');
-        streak.addColorStop(1, `rgba(255, 255, 255, ${ss.opacity})`);
+        streak.addColorStop(0, `rgba(${colors.nodeTo},0)`);
+        streak.addColorStop(1, `rgba(${colors.star},${ss.opacity * colors.starOpacity})`);
 
         ctx.strokeStyle = streak;
         ctx.lineWidth = 1.6;
@@ -207,275 +256,86 @@
           shootingStars.splice(i, 1);
         }
       }
+
+      // ── Fade the drawing behind the text ──
+      if (colors.textFade > 0 && W && H) {
+        textMask = textMask || buildTextMask();
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.globalAlpha = colors.textFade;
+        ctx.drawImage(textMask, 0, 0);
+        ctx.restore();
+      }
     }
 
-    animId = requestAnimationFrame(draw);
-  }
+    // Reduced motion: a still image, like the neural network below.
+    function draw() {
+      if (isVisible || reduceMotion.matches) paint();
+      if (!reduceMotion.matches) animId = requestAnimationFrame(draw);
+    }
 
-  // Interactive mouse tracking
-  const heroSection = document.getElementById('accueil');
-  if (heroSection) {
-    heroSection.addEventListener('mousemove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-      mouse.active = true;
-    });
-    heroSection.addEventListener('mouseleave', () => {
-      mouse.active = false;
-    });
-  }
-
-  resize();
-  initUniverse();
-  draw();
-
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
+    function restart() {
       cancelAnimationFrame(animId);
-      resize();
-      initUniverse();
       draw();
-    }, 200);
-  });
-})();
+    }
 
-
-/* Same cosmic particle animation as the Hero, independently rendered in Contact. */
-(function initCosmicConstellations() {
-  const canvas = document.getElementById('contact-particle-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-
-  let stars = [];
-  let nodes = [];
-  let shootingStars = [];
-  let animId;
-  let W, H;
-  let mouse = { x: -1000, y: -1000, active: false };
-
-  function resize() {
-    W = canvas.width  = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
-  }
-
-  function lerp(a, b, t) { return a + (b - a) * t; }
-
-  function getGradientColor(t, alpha) {
-    // #1A73E8 (26, 115, 232) → #00D4AA (0, 212, 170)
-    const r = Math.round(lerp(26,   0,  t));
-    const g = Math.round(lerp(115, 212, t));
-    const b = Math.round(lerp(232, 170, t));
-    return `rgba(${r},${g},${b},${alpha})`;
-  }
-
-  function initUniverse() {
-    // 1. Distant twinkling stars (deep space background)
-    stars = [];
-    const starCount = Math.min(Math.floor((W * H) / 9000), 110);
-    for (let i = 0; i < starCount; i++) {
-      const isCyan = Math.random() < 0.25;
-      const isBlue = Math.random() < 0.25;
-      stars.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        size: Math.random() * 1.5 + 0.6,
-        baseAlpha: Math.random() * 0.45 + 0.2,
-        twinkleSpeed: Math.random() * 0.025 + 0.01,
-        twinklePhase: Math.random() * Math.PI * 2,
-        color: isCyan ? '0,212,170' : (isBlue ? '120,180,255' : '255,255,255'),
-        vx: (Math.random() - 0.5) * 0.08,
-        vy: (Math.random() - 0.5) * 0.08,
+    // Interactive mouse tracking
+    const heroSection = document.getElementById('accueil');
+    if (heroSection) {
+      heroSection.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+        mouse.active = true;
+      });
+      heroSection.addEventListener('mouseleave', () => {
+        mouse.active = false;
       });
     }
 
-    // 2. Constellation nodes (prominent interconnected cosmic web)
-    nodes = [];
-    const nodeCount = Math.min(Math.floor((W * H) / 12000), 75);
-    for (let i = 0; i < nodeCount; i++) {
-      nodes.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        size: Math.random() * 2.4 + 1.2,
-        isMajor: Math.random() < 0.35, // larger stars with halo
-      });
+    // The text moved (reveal animation, web fonts): measure it again.
+    function refreshMask() {
+      textMask = null;
+      if (reduceMotion.matches) paint();
     }
-  }
-
-  const MAX_DIST = 175; // Increased connection radius for richer constellations
-  let time = 0;
-
-  function addShootingStar() {
-    if (Math.random() < 0.008 && shootingStars.length < 2) {
-      shootingStars.push({
-        x: Math.random() * W * 0.7,
-        y: Math.random() * H * 0.3,
-        len: Math.random() * 90 + 50,
-        speed: Math.random() * 6 + 7,
-        angle: Math.PI / 4 + (Math.random() - 0.5) * 0.2,
-        opacity: 0.85,
-        life: 0,
-        maxLife: Math.random() * 35 + 25,
-      });
-    }
-  }
-
-  let isVisible = true;
-  const observer = new IntersectionObserver((entries) => {
-    isVisible = entries[0].isIntersecting;
-  }, { threshold: 0.1 });
-  observer.observe(canvas);
-
-  function draw() {
-    if (isVisible) {
-      ctx.clearRect(0, 0, W, H);
-      time += 0.02;
-
-      // ── Draw Distant Twinkling Stars ──
-      for (const s of stars) {
-        s.twinklePhase += s.twinkleSpeed;
-        const alpha = Math.max(0.1, s.baseAlpha + Math.sin(s.twinklePhase) * 0.35);
-        ctx.fillStyle = `rgba(${s.color},${alpha})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
-        ctx.fill();
-
-        s.x += s.vx;
-        s.y += s.vy;
-        if (s.x < 0) s.x = W; else if (s.x > W) s.x = 0;
-        if (s.y < 0) s.y = H; else if (s.y > H) s.y = 0;
-      }
-
-      // ── Draw Constellation Connections ──
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const dx   = nodes[i].x - nodes[j].x;
-          const dy   = nodes[i].y - nodes[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist >= MAX_DIST) continue;
-
-          // Enhanced visibility alpha (up to 0.34)
-          const normDist = 1 - dist / MAX_DIST;
-          const alpha    = normDist * 0.34;
-          const t        = (nodes[i].x + nodes[j].x) / (2 * W);
-
-          ctx.strokeStyle = getGradientColor(t, alpha);
-          ctx.lineWidth   = normDist * 1.3 + 0.4;
-          ctx.beginPath();
-          ctx.moveTo(nodes[i].x, nodes[i].y);
-          ctx.lineTo(nodes[j].x, nodes[j].y);
-          ctx.stroke();
-        }
-
-        // Connection to mouse cursor if within range
-        if (mouse.active) {
-          const mdx = nodes[i].x - mouse.x;
-          const mdy = nodes[i].y - mouse.y;
-          const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-          if (mdist < 180) {
-            const malpha = (1 - mdist / 180) * 0.42;
-            ctx.strokeStyle = `rgba(0, 212, 170, ${malpha})`;
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      // ── Draw Constellation Star Nodes ──
-      for (const n of nodes) {
-        const t = n.x / W;
-
-        // Halo for major stars
-        if (n.isMajor) {
-          const glowGrad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.size * 3.8);
-          glowGrad.addColorStop(0, getGradientColor(t, 0.4));
-          glowGrad.addColorStop(1, 'rgba(0, 212, 170, 0)');
-          ctx.fillStyle = glowGrad;
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, n.size * 3.8, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Star core
-        ctx.fillStyle = getGradientColor(t, 0.9);
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.size, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Move nodes
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < -15 || n.x > W + 15) n.vx *= -1;
-        if (n.y < -15 || n.y > H + 15) n.vy *= -1;
-      }
-
-      // ── Draw Rare Shooting Stars ──
-      addShootingStar();
-      for (let i = shootingStars.length - 1; i >= 0; i--) {
-        const ss = shootingStars[i];
-        const tailX = ss.x - Math.cos(ss.angle) * ss.len;
-        const tailY = ss.y - Math.sin(ss.angle) * ss.len;
-
-        const streak = ctx.createLinearGradient(tailX, tailY, ss.x, ss.y);
-        streak.addColorStop(0, 'rgba(0, 212, 170, 0)');
-        streak.addColorStop(1, `rgba(255, 255, 255, ${ss.opacity})`);
-
-        ctx.strokeStyle = streak;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(tailX, tailY);
-        ctx.lineTo(ss.x, ss.y);
-        ctx.stroke();
-
-        ss.x += Math.cos(ss.angle) * ss.speed;
-        ss.y += Math.sin(ss.angle) * ss.speed;
-        ss.life++;
-        ss.opacity = 0.85 * (1 - ss.life / ss.maxLife);
-
-        if (ss.life >= ss.maxLife) {
-          shootingStars.splice(i, 1);
-        }
-      }
-    }
-
-    animId = requestAnimationFrame(draw);
-  }
-
-  // Interactive mouse tracking
-  const heroSection = document.getElementById('accueil');
-  if (heroSection) {
-    heroSection.addEventListener('mousemove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-      mouse.active = true;
+    canvas.parentElement.addEventListener('transitionend', (e) => {
+      if (e.propertyName === 'transform' && e.target.classList.contains('reveal')) refreshMask();
     });
-    heroSection.addEventListener('mouseleave', () => {
-      mouse.active = false;
+    if (document.fonts) document.fonts.ready.then(refreshMask);
+
+    resize();
+    initUniverse();
+    draw();
+    repaints.push({ paint, refreshMask, restart });
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        resize();
+        initUniverse();
+        textMask = null;
+        restart();
+      }, 200);
     });
   }
 
-  resize();
-  initUniverse();
-  draw();
-
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      cancelAnimationFrame(animId);
-      resize();
-      initUniverse();
-      draw();
-    }, 200);
+  readColors();
+  ['particle-canvas', 'contact-particle-canvas'].forEach((id) => {
+    const canvas = document.getElementById(id);
+    if (canvas) start(canvas);
   });
+  if (!repaints.length) return;
+
+  // Repaint at once when the theme changes, whoever changed it.
+  new MutationObserver(() => {
+    readColors();
+    repaints.forEach((c) => { c.refreshMask(); c.paint(); });
+  }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  if (reduceMotion.addEventListener) {
+    reduceMotion.addEventListener('change', () => repaints.forEach((c) => c.restart()));
+  }
 })();
 
 
@@ -741,8 +601,8 @@
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(26,115,232,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(26,115,232,0.04) 1px, transparent 1px);
+      linear-gradient(var(--hero-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
     background-size: 60px 60px;
     pointer-events: none;
     z-index: 0;
