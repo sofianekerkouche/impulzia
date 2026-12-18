@@ -30,11 +30,11 @@ Lancer `npx serve` depuis ce dossier, puis ouvrir l'adresse indiquée. Les liens
 
 Cloudflare Pages publie tout le dépôt, sauf le dossier `functions/`. Une fiche retirée y est donc archivée, avec ses images, dans `functions/_archives/`.
 
-- **Locappart** (projet non livré) : `/realisations/locappart` répond 410 via `functions/realisations/locappart.js`.
+- **Locappart** (projet non livré) : `/realisations/locappart` et ses images répondent 410 via `functions/realisations/locappart.js` et `functions/assets/`.
 - **Remise en ligne après livraison**, depuis la racine du dépôt :
   1. `git mv functions/_archives/locappart/realisations/locappart.html realisations/`
   2. `git mv functions/_archives/locappart/assets/realisations/locappart assets/realisations/`
-  3. `git rm functions/realisations/locappart.js`
+  3. `git rm -r functions/realisations functions/assets`
   4. Remettre l'URL dans `sitemap.xml`, puis la carte et l'entrée des données structurées dans `realisations/index.html` (dernière version : `git show efd0c6d:realisations/index.html`).
 
 ## Header et footer communs
