@@ -22,7 +22,7 @@ Lancer `npx serve` depuis ce dossier, puis ouvrir l'adresse indiquée. Les liens
 
 ## Filtres des réalisations
 
-- Chaque projet de `realisations/index.html` porte un attribut `data-sector` : `sante`, `artisans`, `entreprises` ou `education`. Les filtres et leurs compteurs en sont déduits par `js/realisations.js`.
+- Chaque projet de `realisations/index.html` porte un attribut `data-sector` : `sante`, `artisans`, `entreprises` ou `education`. Les filtres, leurs compteurs et la numérotation des projets affichés (01, 02…) en sont déduits par `js/realisations.js`.
 - Seuls les projets livrés et validés figurent sur la page. Une catégorie sans projet est conservée : compteur à 0 et message « Aucune réalisation dans cette catégorie pour le moment. »
 - `realisations.css` et `realisations.js` sont appelés avec `?v=AAAAMMJJ` sur cette page : changer la date à chaque modification, car le navigateur garde ces fichiers 4 h en cache.
 

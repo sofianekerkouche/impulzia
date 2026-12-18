@@ -58,27 +58,6 @@
 /* Deux lignes exactement : chaque ligne est insécable */
 .works-hero-line { display: block; white-space: nowrap; }
 
-
-/* Introduction */
-.works-intro { position: relative; z-index: 1; padding: 0 0 clamp(64px, 8vw, 104px); }
-.works-intro-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
-  gap: 32px;
-  padding-top: clamp(28px, 4vw, 44px);
-  border-top: 1px solid var(--w-line);
-}
-.works-intro .section-tag { margin: 6px 0 0; align-self: start; }
-.works-intro-title {
-  max-width: 28ch;
-  color: var(--w-ink);
-  font-size: clamp(1.45rem, 2.7vw, 2.3rem);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.03em;
-}
-.works-intro-text { margin-top: 18px; color: var(--w-sky); font-size: 1.02rem; }
-
 /* ── LISTE DES RÉALISATIONS ────────────────────── */
 .works-list { padding: 0 0 clamp(80px, 10vw, 140px); }
 .works-list-inner { display: grid; gap: clamp(88px, 11vw, 160px); transition: opacity 0.18s var(--w-ease); }
@@ -263,58 +242,73 @@
 .work-points li { position: relative; padding-left: 16px; color: var(--w-soft); font-size: 0.84rem; line-height: 1.5; }
 .work-points li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: var(--w-turq); }
 
-/* ── NOTRE APPROCHE ────────────────────────────── */
+/* ── DE L'APPROCHE AU PORTFOLIO ────────────────── */
+/* Un même fil relie les quatre étapes puis rejoint l'introduction du portfolio. */
 .works-approach {
+  --path-gap: clamp(44px, 4.5vw, 64px);
   position: relative;
-  padding: clamp(8px, 2vw, 24px) 0 clamp(80px, 9vw, 120px);
+  padding: clamp(8px, 2vw, 24px) 0 clamp(36px, 4vw, 52px);
 }
-.approach-head {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
-  gap: 32px;
-  margin-bottom: clamp(44px, 6vw, 80px);
-}
-.approach-head .section-tag { margin: 10px 0 0; align-self: start; }
-.approach-title { max-width: 20ch; color: var(--w-ink); font-size: clamp(1.9rem, 3.6vw, 3rem); letter-spacing: -0.045em; }
+.approach-head { margin-bottom: clamp(32px, 3.5vw, 48px); }
+.approach-title { color: var(--w-ink); font-size: clamp(1.3rem, 2.1vw, 1.75rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.03em; }
 .approach-steps {
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(20px, 3vw, 44px);
+  padding-right: 40px;
   list-style: none;
 }
+/* Le fil : horizontal au-dessus des étapes, il tourne à droite et revient vers le portfolio */
 .approach-steps::before {
   content: "";
   position: absolute;
-  left: 0; right: 0; top: 12px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--impulse), var(--signal));
+  inset: 12px 0 calc(-1 * var(--path-gap) - 11px);
+  padding: 1px 1px 1px 0;
+  border-radius: 0 24px 24px 0;
+  background:
+    linear-gradient(90deg, var(--impulse), var(--signal)) top / 100% 50% no-repeat,
+    linear-gradient(var(--signal), var(--signal)) bottom / 100% 50% no-repeat;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   opacity: 0.45;
+  pointer-events: none;
 }
-.approach-step { position: relative; }
-/* Nœuds croissants : clin d'œil au logo Impulzia */
-.approach-node { display: grid; place-items: center; height: 24px; margin-bottom: 30px; }
-.approach-node::before { content: ""; width: var(--s, 11px); height: var(--s, 11px); border-radius: 50%; background: var(--impulse); box-shadow: 0 0 0 5px var(--abyss); }
-.approach-step:nth-child(1) .approach-node { --s: 11px; justify-items: start; }
-.approach-step:nth-child(2) .approach-node { --s: 14px; justify-items: start; }
-.approach-step:nth-child(3) .approach-node { --s: 17px; justify-items: start; }
-.approach-step:nth-child(4) .approach-node { --s: 22px; justify-items: start; }
+.approach-step { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-content: start; align-items: baseline; }
+/* Nœuds croissants jusqu'au portfolio : clin d'œil au logo Impulzia */
+.approach-node { grid-column: 1 / -1; display: grid; place-items: center start; height: 24px; margin-bottom: 18px; }
+.approach-node::before { content: ""; width: var(--s, 9px); height: var(--s, 9px); border-radius: 50%; background: var(--impulse); box-shadow: 0 0 0 5px var(--abyss); }
+.approach-step:nth-child(2) .approach-node { --s: 11px; }
+.approach-step:nth-child(3) .approach-node { --s: 14px; }
+.approach-step:nth-child(4) .approach-node { --s: 17px; }
 .approach-step:nth-child(2) .approach-node::before { background: linear-gradient(135deg, var(--impulse), var(--signal)); }
 .approach-step:nth-child(3) .approach-node::before { background: linear-gradient(135deg, #1A9BD8, var(--signal)); }
-.approach-step:nth-child(4) .approach-node::before { background: var(--signal); box-shadow: 0 0 0 5px var(--abyss), 0 0 16px rgba(0, 212, 170, 0.7); }
+.approach-step:nth-child(4) .approach-node::before { background: var(--signal); }
 .approach-num {
-  display: block;
-  margin-bottom: 18px;
   color: transparent;
   font-family: var(--font-head);
-  font-size: clamp(2.6rem, 4vw, 3.6rem);
+  font-size: 1.6rem;
   font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.05em;
-  -webkit-text-stroke: 1px rgba(132, 194, 235, 0.5);
+  letter-spacing: -0.03em;
+  -webkit-text-stroke: 1px rgba(132, 194, 235, 0.6);
 }
-.approach-step h3 { margin-bottom: 10px; color: var(--w-ink); font-size: 1.3rem; letter-spacing: -0.02em; }
-.approach-step p { max-width: 28ch; color: var(--w-soft); font-size: 0.95rem; line-height: 1.7; }
+.approach-step h3 { color: var(--w-ink); font-size: 1.2rem; line-height: 1.3; letter-spacing: -0.02em; }
+.approach-step p { grid-column: 1 / -1; max-width: 30ch; margin-top: 10px; color: var(--w-soft); font-size: 0.95rem; line-height: 1.65; }
+
+/* Aboutissement du fil : le portfolio */
+.works-intro { position: relative; margin-top: var(--path-gap); }
+.works-intro .section-tag { height: 22px; gap: 14px; margin: 0 0 26px; padding-right: 20px; background: var(--abyss); }
+.works-intro .section-tag::before { width: 22px; height: 22px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 16px rgba(0, 212, 170, 0.7); }
+.works-intro-title {
+  max-width: 27ch;
+  color: var(--w-ink);
+  font-size: clamp(1.7rem, 4vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+.works-intro-text { margin-top: 18px; color: var(--w-sky); font-size: 1.02rem; }
 
 /* ── RESPONSIVE ────────────────────────────────── */
 @media (min-width: 1440px) {
@@ -323,15 +317,28 @@
 
 @media (max-width: 900px) {
   .works-hero-title { font-size: clamp(2.3rem, 7.4vw, 4.2rem); }
-  .works-intro-inner, .approach-head { grid-template-columns: 1fr; gap: 16px; }
 
   .work { grid-template-columns: 1fr; row-gap: 32px; }
   .work > .device-pair, .work > .work-body { grid-column: 1 / -1 !important; grid-row: auto !important; }
   .work > .device-pair { order: -1; }
 
-  .approach-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
-  .approach-steps::before { display: none; }
-  .approach-node { margin-bottom: 18px; }
+  /* Le fil devient vertical et descend jusqu'au portfolio */
+  .works-approach { --path-gap: 36px; }
+  .approach-steps { grid-template-columns: 1fr; gap: 22px; padding: 0 0 0 38px; }
+  .approach-steps::before {
+    inset: 12px auto calc(-1 * var(--path-gap) - 11px) 10.5px;
+    width: 1px;
+    padding: 0;
+    border-radius: 0;
+    background: linear-gradient(180deg, var(--impulse), var(--signal));
+    -webkit-mask: none;
+    mask: none;
+  }
+  .approach-step { grid-template-columns: 32px 150px minmax(0, 1fr); }
+  .approach-step p { grid-column: auto; max-width: none; margin: 0; }
+  .approach-node { position: absolute; left: -38px; top: 1px; width: 22px; margin: 0; justify-items: center; }
+  .works-intro { padding-left: 38px; }
+  .works-intro .section-tag { margin: 0 0 16px -38px; gap: 16px; background: none; }
 }
 
 @media (max-width: 640px) {
@@ -342,11 +349,30 @@
   .work-meta div { grid-template-columns: 84px minmax(0, 1fr); }
   .device-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 0.3fr); gap: 10px; }
 
-  .approach-steps { grid-template-columns: 1fr; row-gap: 36px; padding-left: 34px; }
-  .approach-steps::before { display: block; left: 11px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; background: linear-gradient(180deg, var(--impulse), var(--signal)); }
-  .approach-node { position: absolute; left: -34px; top: 0; width: 24px; margin: 0; justify-items: center !important; }
-  .approach-num { font-size: 2.4rem; margin-bottom: 10px; }
+  .approach-steps { gap: 18px; }
+  .approach-step { grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; }
+  .approach-step p { grid-column: 1 / -1; margin-top: 4px; font-size: 0.92rem; line-height: 1.55; }
+  .approach-num { font-size: 1.35rem; }
+  .approach-step h3 { font-size: 1.1rem; }
 
+  /* Filtres : une seule ligne défilante, bord à bord, estompée du côté où il reste à voir */
+  .works-filters {
+    --fade-start: 0px;
+    --fade-end: 0px;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: -6px -20px 34px;
+    padding: 6px 20px;
+    overflow-x: auto;
+    scroll-padding-inline: 48px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+  }
+  .works-filters::-webkit-scrollbar { display: none; }
+  .works-filters.has-before { --fade-start: 28px; }
+  .works-filters.has-after { --fade-end: 28px; }
+  .works-filter { flex: none; gap: 8px; padding: 8px 14px; white-space: nowrap; }
 }
 
 /* ── MOUVEMENT RÉDUIT ──────────────────────────── */

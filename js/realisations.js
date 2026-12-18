@@ -78,12 +78,32 @@
   const matching = (filter) => works.filter((work) => filter === 'all' || work.dataset.sector === filter);
   let timer = 0;
 
+  // 01, 02, 03… selon la position parmi les projets affichés
+  function number(shown) {
+    shown.forEach((work, i) => {
+      work.querySelector('.work-num > span').textContent = String(i + 1).padStart(2, '0');
+    });
+  }
+
+  // Bandeau défilant (mobile) : estompe les bords au-delà desquels il reste des filtres
+  function updateEdges() {
+    bar.classList.toggle('has-before', bar.scrollLeft > 2);
+    bar.classList.toggle('has-after', bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 2);
+  }
+
+  function center(button) {
+    const b = button.getBoundingClientRect();
+    const r = bar.getBoundingClientRect();
+    bar.scrollBy({ left: b.left + b.width / 2 - r.left - r.width / 2, behavior: reduced.matches ? 'auto' : 'smooth' });
+  }
+
   function show(filter) {
     const shown = matching(filter);
     works.forEach((work) => {
       work.hidden = !shown.includes(work);
       work.classList.add('visible'); // plus d'apparition au défilement après un filtrage
     });
+    number(shown);
     empty.hidden = shown.length > 0;
     list.classList.remove('is-switching');
     status.textContent = shown.length + (shown.length > 1 ? ' projets affichés' : ' projet affiché');
@@ -96,6 +116,7 @@
     button.addEventListener('click', () => {
       if (button.getAttribute('aria-pressed') === 'true') return;
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      center(button);
       window.clearTimeout(timer);
       if (reduced.matches) {
         show(filter);
@@ -106,5 +127,11 @@
     });
   });
 
+  number(works);
   bar.hidden = false;
+  updateEdges();
+  bar.addEventListener('scroll', updateEdges, { passive: true });
+  bar.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) center(e.target); });
+  window.addEventListener('resize', updateEdges, { passive: true });
+  if (document.fonts) document.fonts.ready.then(updateEdges);
 })();
