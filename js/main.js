@@ -538,6 +538,57 @@
 
 
 /* ══════════════════════════════════════════════
+   3 bis. THEME — DARK / LIGHT toggle
+   The initial theme is set in <head> (components/theme-init.html), which also
+   holds the single activation switch: without html[data-theme-switch], the
+   toggle stays absent and nothing below runs.
+   ══════════════════════════════════════════════ */
+(function initThemeToggle() {
+  const KEY = 'impulzia_theme';
+  const root = document.documentElement;
+  const toggle = document.getElementById('theme-toggle');
+  if (!toggle || !root.hasAttribute('data-theme-switch')) return;
+
+  let theme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+
+  function render() {
+    root.setAttribute('data-theme', theme);
+    toggle.setAttribute('aria-label', theme === 'light'
+      ? 'Thème clair actif. Activer le thème sombre'
+      : 'Thème sombre actif. Activer le thème clair');
+  }
+
+  toggle.addEventListener('click', () => {
+    theme = theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem(KEY, theme); } catch (e) { /* storage unavailable: kept for this page only */ }
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // A quick second click skips the running transition: expected, not an error.
+      document.startViewTransition(render).ready.catch(() => {});
+    } else {
+      render();
+    }
+  });
+
+  // Other tabs (key is null when the whole storage is cleared).
+  window.addEventListener('storage', (e) => {
+    if (e.key !== KEY && e.key !== null) return;
+    theme = e.newValue === 'light' ? 'light' : 'dark';
+    render();
+  });
+
+  // Page restored by the Back button: it missed changes made in the meantime.
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    try { theme = localStorage.getItem(KEY) === 'light' ? 'light' : 'dark'; } catch (err) { return; }
+    render();
+  });
+
+  render();
+  toggle.classList.add('is-ready');
+})();
+
+
+/* ══════════════════════════════════════════════
    4. SCROLL REVEAL — IntersectionObserver
    ══════════════════════════════════════════════ */
 (function initReveal() {

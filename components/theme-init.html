@@ -1,0 +1,12 @@
+<script data-theme-init>
+    /* Source : components/theme-init.html (voir README.md, « Thèmes ») */
+    (function (root) {
+      var enabled = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+      var theme = 'dark';
+      if (enabled) {
+        try { if (localStorage.getItem('impulzia_theme') === 'light') theme = 'light'; } catch (e) { /* stockage indisponible : DARK */ }
+        root.setAttribute('data-theme-switch', '');
+      }
+      root.setAttribute('data-theme', theme);
+    })(document.documentElement);
+  </script>

@@ -24,7 +24,6 @@ Lancer `npx serve` depuis ce dossier, puis ouvrir l'adresse indiquée. Les liens
 
 - Chaque projet de `realisations/index.html` porte un attribut `data-sector` : `sante`, `artisans`, `entreprises` ou `education`. Les filtres, leurs compteurs et la numérotation des projets affichés (01, 02…) en sont déduits par `js/realisations.js`.
 - Seuls les projets livrés et validés figurent sur la page. Une catégorie sans projet est conservée : compteur à 0 et message « Aucune réalisation dans cette catégorie pour le moment. »
-- `realisations.css` et `realisations.js` sont appelés avec `?v=AAAAMMJJ` sur cette page : changer la date à chaque modification, car le navigateur garde ces fichiers 4 h en cache.
 
 ## Fiches retirées temporairement
 
@@ -37,10 +36,28 @@ Cloudflare Pages publie tout le dépôt, sauf le dossier `functions/`. Une fiche
   3. `git rm -r functions/realisations functions/assets`
   4. Remettre l'URL dans `sitemap.xml`, puis la carte et l'entrée des données structurées dans `realisations/index.html` (dernière version : `git show efd0c6d:realisations/index.html`).
 
-## Header et footer communs
+## Synchronisation des pages (`sync-layout.py`)
 
-Le header et le footer de la page d’accueil sont les références officielles du site. Ils sont conservés comme sources uniques dans `components/header.html` et `components/footer.html`. Pour les modifier, édite uniquement ces deux fichiers puis exécute `python sync-layout.py` depuis le dossier `impulzia` : le script synchronise toutes les pages HTML (liens internes absolus). Pour toute nouvelle page HTML, lance ce script après sa création afin qu’elle récupère exactement le même header et footer.
+Après toute modification dans `components/`, `css/` ou `js/`, et après la création d'une page, lancer `python sync-layout.py` depuis la racine du dépôt. Le script met à jour :
 
+- le header, le footer et le script de thème, dont les sources uniques sont `components/header.html`, `components/footer.html` et `components/theme-init.html` ;
+- le CTA commun du portfolio (`components/portfolio-cta.html`) ;
+- la version `?v=` de tous les liens CSS et JS. Elle est calculée à partir du contenu de chaque fichier : elle change seulement quand le fichier change, ce qui évite les anciennes copies gardées 4 h en cache.
+
+Périmètre : les pages HTML de la racine et de `realisations/`, plus le modèle d'étude de cas. Le script ne parcourt jamais `functions/` (archive Locappart) ni les autres dossiers.
+
+- `python sync-layout.py --check` : ne modifie rien et signale les pages à synchroniser. À lancer avant chaque publication.
+- `python sync-layout.py --cta` : CTA du portfolio uniquement.
+
+## Thèmes
+
+DARK est le thème par défaut (`:root` dans `css/style.css`). LIGHT est en préparation : **le sélecteur est désactivé pour les visiteurs.**
+
+- `components/theme-init.html`, placé dans le `<head>` avant toute feuille de style, pose `data-theme="dark"` ou `"light"` sur `<html>` avant le premier rendu.
+- `initThemeToggle()` dans `js/main.js` gère le bouton, l'enregistrement (`localStorage`, clé `impulzia_theme`) et la synchronisation entre onglets. La préférence du système n'est jamais suivie.
+- **Interrupteur unique :** la ligne `var enabled = …` de `components/theme-init.html`. Le sélecteur n'est actif que sur `localhost` et `127.0.0.1`. Ailleurs, y compris sur les aperçus Cloudflare, le site reste en DARK et tout choix enregistré est ignoré.
+- **Activation publique, une fois LIGHT validé :** remplacer cette ligne par `var enabled = true;`, puis lancer `python sync-layout.py`.
+- Sans JavaScript, le site reste en DARK et le bouton est absent.
 
 ## Pages légales (version de travail)
 - `mentions-legales.html`
@@ -53,12 +70,7 @@ Les deux pages sont liées depuis le pied de page. Certaines informations juridi
 
 Le CTA final (« Et si le prochain projet était le vôtre ? ») et son réseau neuronal animé sont identiques sur toutes les pages du portfolio. Source unique : `components/portfolio-cta.html`, styles : `css/portfolio-cta.css`, animation : `initArticulatedNeuralNetwork()` dans `js/main.js`.
 
-Dans une page, placer `<section class="portfolio-cta-shared"></section>` à l'emplacement voulu, charger `css/portfolio-cta.css`, puis lancer :
-
-- `python sync-layout.py --cta` : synchronise uniquement le CTA (header et footer non modifiés) ;
-- `python sync-layout.py` : synchronise header, footer et CTA.
-
-Attention : le header de la page d'accueil et des pages légales diffère actuellement de `components/header.html` ; la synchronisation complète modifierait ces pages.
+Dans une page, placer `<section class="portfolio-cta-shared"></section>` à l'emplacement voulu, charger `css/portfolio-cta.css`, puis lancer `python sync-layout.py`.
 
 ## Modèle d'étude de cas
 
@@ -68,4 +80,4 @@ Aperçu des sites (catalogue et fiches) : composant `.device-pair` de `css/reali
 
 Ordre du catalogue : du projet le plus récent au plus ancien. En cas d'ajout, mettre à jour la numérotation, le badge « Nouvelle réalisation » et la liste JSON-LD de `realisations/index.html`.
 
-Après création d'une fiche : `python sync-layout.py --cta`. L'emplacement du CTA (`<section class="portfolio-cta-shared">`) doit commencer sa ligne.
+Après création d'une fiche : `python sync-layout.py`. L'emplacement du CTA (`<section class="portfolio-cta-shared">`) doit commencer sa ligne.

@@ -3,6 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script data-theme-init>
+    /* Source : components/theme-init.html (voir README.md, « Thèmes ») */
+    (function (root) {
+      var enabled = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+      var theme = 'dark';
+      if (enabled) {
+        try { if (localStorage.getItem('impulzia_theme') === 'light') theme = 'light'; } catch (e) { /* stockage indisponible : DARK */ }
+        root.setAttribute('data-theme-switch', '');
+      }
+      root.setAttribute('data-theme', theme);
+    })(document.documentElement);
+  </script>
   <title>Le Rubik’s Cube — Étude de cas, refonte web | Impulzia</title>
   <meta name="description" content="Étude de cas Impulzia : refonte du site Le Rubik’s Cube, une nouvelle identité digitale pour un univers dédié au célèbre casse-tête.">
   <meta name="robots" content="index,follow">
@@ -22,10 +34,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/realisations.css">
-  <link rel="stylesheet" href="../css/etude-de-cas.css">
-  <link rel="stylesheet" href="../css/portfolio-cta.css">
+  <link rel="stylesheet" href="../css/style.css?v=4797004c">
+  <link rel="stylesheet" href="../css/realisations.css?v=86ebb457">
+  <link rel="stylesheet" href="../css/etude-de-cas.css?v=564f3c51">
+  <link rel="stylesheet" href="../css/portfolio-cta.css?v=20d37f5a">
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Le Rubik’s Cube — Refonte web", "description": "Étude de cas Impulzia : refonte du site Le Rubik’s Cube, une nouvelle identité digitale pour un univers dédié au célèbre casse-tête.", "url": "https://impulzia.fr/realisations/le-rubiks-cube", "inLanguage": "fr", "image": "https://impulzia.fr/assets/realisations/rubik/accueil-desktop-2026.webp", "genre": "Étude de cas", "creator": {"@type": "Organization", "name": "Impulzia", "url": "https://impulzia.fr/"}, "about": {"@type": "Organization", "name": "Le Rubik’s Cube", "url": "https://lerubikscube.com/"}, "isPartOf": {"@type": "CollectionPage", "name": "Nos réalisations — Impulzia", "url": "https://impulzia.fr/realisations/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://impulzia.fr/"}, {"@type": "ListItem", "position": 2, "name": "Nos réalisations", "item": "https://impulzia.fr/realisations/"}, {"@type": "ListItem", "position": 3, "name": "Le Rubik’s Cube", "item": "https://impulzia.fr/realisations/le-rubiks-cube"}]}]</script>
 </head>
 <body class="works-page case-study">
@@ -54,6 +66,16 @@
         <li><a href="/realisations/">Nos réalisations</a></li>
         <li><a href="/#tarifs">Formules &amp; Tarifs</a></li>
       </ul>
+
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Thème sombre actif. Activer le thème clair">
+        <svg class="theme-toggle-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"/>
+          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>
+        </svg>
+        <svg class="theme-toggle-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/>
+        </svg>
+      </button>
 
       <a href="/#contact" class="nav-cta">Démarrer un projet</a>
 
@@ -298,8 +320,8 @@
     </div>
   </footer>
 
-  <script src="../js/consent.js"></script>
-  <script src="../js/main.js"></script>
-  <script src="../js/realisations.js"></script>
+  <script src="../js/consent.js?v=6f2f604a"></script>
+  <script src="../js/main.js?v=65294919"></script>
+  <script src="../js/realisations.js?v=10c4af0e"></script>
 </body>
 </html>
