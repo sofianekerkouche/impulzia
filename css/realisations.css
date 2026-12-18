@@ -385,7 +385,7 @@
   .work-link, .work-link-arrow, .works-filter, .works-list-inner { transition: none; }
 }
 
-/* ── SANS JAVASCRIPT : les projets restent visibles ── */
-@media (scripting: none) {
-  .works-list .reveal { opacity: 1; transform: none; }
-}
+/* ── SANS JAVASCRIPT : tout le contenu est visible ──
+   La page porte « no-js » par défaut ; un script en tête de document la retire
+   avant le premier affichage, ce qui active les apparitions au défilement. */
+.no-js .reveal { opacity: 1; transform: none; transition: none; }
