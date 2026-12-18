@@ -30,7 +30,7 @@
 }
 .pcta-eyebrow {
   flex: 0 1 auto;
-  color: var(--signal, #00D4AA);
+  color: var(--accent-text);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -40,11 +40,11 @@
   flex: 1 1 40px;
   min-width: 40px;
   height: 1px;
-  background: linear-gradient(90deg, rgba(0, 212, 170, 0.55) 0%, rgba(132, 194, 235, 0.28) 45%, rgba(26, 115, 232, 0.08) 100%);
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.55) 0%, rgba(var(--accent-sky-rgb), 0.28) 45%, rgba(var(--accent-blue-rgb), 0.08) 100%);
 }
 .pcta-title {
   max-width: 15ch;
-  color: #F3F5F2;
+  color: var(--text-mineral);
   font-family: var(--font-head, 'Space Grotesk', sans-serif);
   font-size: clamp(2.4rem, 5vw, 4.4rem);
   font-weight: 700;

@@ -6,17 +6,17 @@
    ═══════════════════════════════════════════════ */
 
 .works-page {
-  --w-ink:   #F3F5F2;   /* blanc minéral */
-  --w-soft:  #B7C4D3;
-  --w-sky:   #84C2EB;   /* bleu clair */
+  --w-ink:   var(--text-mineral);
+  --w-soft:  var(--text-soft);
+  --w-sky:   var(--accent-sky);
   --w-turq:  #45A7CE;   /* turquoise */
   --w-steel: #1F587D;   /* bleu secondaire */
   --w-deep:  #081E3D;   /* bleu profond */
-  --w-line:  rgba(255, 255, 255, 0.09);
+  --w-line:  var(--separator);
   --w-radius: 6px;
   --w-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   min-height: 100vh;
-  background: var(--abyss);
+  background: var(--bg);
 }
 
 .visually-hidden {
@@ -27,14 +27,14 @@
   white-space: nowrap; border: 0;
 }
 
-.works-page :focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; border-radius: 2px; }
+.works-page :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; border-radius: 2px; }
 
 /* ── HERO + INTRO (fond continu) ───────────────── */
 .works-top {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 0%, #0B172B 0%, #050C1A 72%);
+  background: radial-gradient(circle at 50% 0%, var(--bg-glow) 0%, var(--bg) 72%);
 }
 .works-top::after {
   content: "";
@@ -43,7 +43,7 @@
   height: 40%;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(5, 12, 26, 0), var(--abyss));
+  background: linear-gradient(to bottom, rgba(var(--bg-rgb), 0), var(--bg));
 }
 
 .works-hero { position: relative; z-index: 1; padding: calc(var(--nav-h) + clamp(48px, 7vw, 96px)) 0 clamp(56px, 7vw, 96px); }
@@ -82,10 +82,10 @@
   cursor: pointer;
   transition: color 0.3s var(--w-ease), border-color 0.3s var(--w-ease), background-color 0.3s var(--w-ease);
 }
-.works-filter:hover { border-color: rgba(132, 194, 235, 0.35); color: var(--w-ink); }
-.works-filter[aria-pressed="true"] { border-color: var(--signal); background: rgba(0, 212, 170, 0.08); color: var(--w-ink); }
+.works-filter:hover { border-color: rgba(var(--accent-sky-rgb), 0.35); color: var(--w-ink); }
+.works-filter[aria-pressed="true"] { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.08); color: var(--w-ink); }
 .works-filter-count { color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
-.works-filter[aria-pressed="true"] .works-filter-count { color: var(--signal); }
+.works-filter[aria-pressed="true"] .works-filter-count { color: var(--accent-text); }
 .works-filters[hidden], .work[hidden] { display: none; }
 .works-empty { color: var(--w-soft); font-size: 1.02rem; }
 
@@ -107,7 +107,7 @@
   align-items: center;
   gap: 14px;
   margin-bottom: 22px;
-  color: var(--signal);
+  color: var(--accent-text);
   font-family: var(--font-head);
   font-size: 0.8rem;
   font-weight: 600;
@@ -124,7 +124,7 @@
 }
 .work-badge {
   padding: 4px 10px;
-  border: 1px solid rgba(132, 194, 235, 0.35);
+  border: 1px solid rgba(var(--accent-sky-rgb), 0.35);
   border-radius: 3px;
   color: var(--w-sky);
   font-size: 0.66rem;
@@ -166,7 +166,7 @@
   gap: 12px;
   margin-top: 28px;
   padding-bottom: 6px;
-  border-bottom: 1px solid rgba(0, 212, 170, 0.45);
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.45);
   color: var(--w-ink);
   font-family: var(--font-head);
   font-weight: 600;
@@ -175,7 +175,7 @@
 .work-link-arrow { transition: transform 0.3s var(--w-ease); }
 /* Lien étiré : toute la réalisation est cliquable, un seul arrêt clavier */
 .work-link:not(.work-link--pending)::after { content: ""; position: absolute; inset: 0; z-index: 4; }
-.work:hover .work-link, .work-link:focus-visible { color: var(--signal); border-color: var(--signal); }
+.work:hover .work-link, .work-link:focus-visible { color: var(--accent-text); border-color: var(--accent); }
 .work:hover .work-link-arrow, .work-link:focus-visible .work-link-arrow { transform: translateX(5px); }
 .work-link--pending { border-bottom-style: dashed; border-color: rgba(136, 153, 170, 0.5); color: var(--muted); font-weight: 500; cursor: default; }
 
@@ -208,7 +208,7 @@
 .frame img { display: block; width: 100%; height: auto; }
 .frame--desktop {
   border-radius: 5px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 60px -28px rgba(0, 0, 0, 0.75);
+  box-shadow: var(--shadow-frame);
 }
 .frame-bar { display: flex; align-items: center; gap: 1cqi; height: 3.4cqi; min-height: 14px; padding: 0 1.6cqi; background: #EEF1F4; }
 .frame-bar i { width: 1cqi; height: 1cqi; min-width: 5px; min-height: 5px; border-radius: 50%; background: #C9D1DA; }
@@ -227,7 +227,7 @@
   padding: clamp(3px, 0.7cqi, 8px);
   border-radius: clamp(12px, 2.5cqi, 30px);
   background: #0A0F18;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 30px 60px -24px rgba(0, 0, 0, 0.8);
+  box-shadow: var(--shadow-phone);
 }
 .frame--phone img { aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: clamp(9px, 1.9cqi, 23px); }
 
@@ -267,8 +267,8 @@
   padding: 1px 1px 1px 0;
   border-radius: 0 24px 24px 0;
   background:
-    linear-gradient(90deg, var(--impulse), var(--signal)) top / 100% 50% no-repeat,
-    linear-gradient(var(--signal), var(--signal)) bottom / 100% 50% no-repeat;
+    linear-gradient(90deg, var(--impulse), var(--accent)) top / 100% 50% no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom / 100% 50% no-repeat;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -278,13 +278,13 @@
 .approach-step { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-content: start; align-items: baseline; }
 /* Nœuds croissants jusqu'au portfolio : clin d'œil au logo Impulzia */
 .approach-node { grid-column: 1 / -1; display: grid; place-items: center start; height: 24px; margin-bottom: 18px; }
-.approach-node::before { content: ""; width: var(--s, 9px); height: var(--s, 9px); border-radius: 50%; background: var(--impulse); box-shadow: 0 0 0 5px var(--abyss); }
+.approach-node::before { content: ""; width: var(--s, 9px); height: var(--s, 9px); border-radius: 50%; background: var(--impulse); box-shadow: 0 0 0 5px var(--bg); }
 .approach-step:nth-child(2) .approach-node { --s: 11px; }
 .approach-step:nth-child(3) .approach-node { --s: 14px; }
 .approach-step:nth-child(4) .approach-node { --s: 17px; }
-.approach-step:nth-child(2) .approach-node::before { background: linear-gradient(135deg, var(--impulse), var(--signal)); }
-.approach-step:nth-child(3) .approach-node::before { background: linear-gradient(135deg, #1A9BD8, var(--signal)); }
-.approach-step:nth-child(4) .approach-node::before { background: var(--signal); }
+.approach-step:nth-child(2) .approach-node::before { background: linear-gradient(135deg, var(--impulse), var(--accent)); }
+.approach-step:nth-child(3) .approach-node::before { background: linear-gradient(135deg, #1A9BD8, var(--accent)); }
+.approach-step:nth-child(4) .approach-node::before { background: var(--accent); }
 .approach-num {
   color: transparent;
   font-family: var(--font-head);
@@ -292,15 +292,15 @@
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.03em;
-  -webkit-text-stroke: 1px rgba(132, 194, 235, 0.6);
+  -webkit-text-stroke: 1px rgba(var(--accent-sky-rgb), 0.6);
 }
 .approach-step h3 { color: var(--w-ink); font-size: 1.2rem; line-height: 1.3; letter-spacing: -0.02em; }
 .approach-step p { grid-column: 1 / -1; max-width: 30ch; margin-top: 10px; color: var(--w-soft); font-size: 0.95rem; line-height: 1.65; }
 
 /* Aboutissement du fil : le portfolio */
 .works-intro { position: relative; margin-top: var(--path-gap); }
-.works-intro .section-tag { height: 22px; gap: 14px; margin: 0 0 26px; padding-right: 20px; background: var(--abyss); }
-.works-intro .section-tag::before { width: 22px; height: 22px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 16px rgba(0, 212, 170, 0.7); }
+.works-intro .section-tag { height: 22px; gap: 14px; margin: 0 0 26px; padding-right: 20px; background: var(--bg); }
+.works-intro .section-tag::before { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.7); }
 .works-intro-title {
   max-width: 27ch;
   color: var(--w-ink);
@@ -330,7 +330,7 @@
     width: 1px;
     padding: 0;
     border-radius: 0;
-    background: linear-gradient(180deg, var(--impulse), var(--signal));
+    background: linear-gradient(180deg, var(--impulse), var(--accent));
     -webkit-mask: none;
     mask: none;
   }
