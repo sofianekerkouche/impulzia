@@ -26,6 +26,17 @@ Lancer `npx serve` depuis ce dossier, puis ouvrir l'adresse indiquée. Les liens
 - Seuls les projets livrés et validés figurent sur la page. Une catégorie sans projet est conservée : compteur à 0 et message « Aucune réalisation dans cette catégorie pour le moment. »
 - `realisations.css` et `realisations.js` sont appelés avec `?v=AAAAMMJJ` sur cette page : changer la date à chaque modification, car le navigateur garde ces fichiers 4 h en cache.
 
+## Fiches retirées temporairement
+
+Cloudflare Pages publie tout le dépôt, sauf le dossier `functions/`. Une fiche retirée y est donc archivée, avec ses images, dans `functions/_archives/`.
+
+- **Locappart** (projet non livré) : `/realisations/locappart` répond 410 via `functions/realisations/locappart.js`.
+- **Remise en ligne après livraison**, depuis la racine du dépôt :
+  1. `git mv functions/_archives/locappart/realisations/locappart.html realisations/`
+  2. `git mv functions/_archives/locappart/assets/realisations/locappart assets/realisations/`
+  3. `git rm functions/realisations/locappart.js`
+  4. Remettre l'URL dans `sitemap.xml`, puis la carte et l'entrée des données structurées dans `realisations/index.html` (dernière version : `git show efd0c6d:realisations/index.html`).
+
 ## Header et footer communs
 
 Le header et le footer de la page d’accueil sont les références officielles du site. Ils sont conservés comme sources uniques dans `components/header.html` et `components/footer.html`. Pour les modifier, édite uniquement ces deux fichiers puis exécute `python sync-layout.py` depuis le dossier `impulzia` : le script synchronise toutes les pages HTML (liens internes absolus). Pour toute nouvelle page HTML, lance ce script après sa création afin qu’elle récupère exactement le même header et footer.
