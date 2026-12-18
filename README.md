@@ -20,6 +20,12 @@ Lancer `npx serve` depuis ce dossier, puis ouvrir l'adresse indiquée. Les liens
 - Toute nouvelle page indexable est à ajouter à `sitemap.xml`.
 
 
+## Filtres des réalisations
+
+- Chaque projet de `realisations/index.html` porte un attribut `data-sector` : `sante`, `artisans`, `entreprises` ou `education`. Les filtres et leurs compteurs en sont déduits par `js/realisations.js`.
+- Un projet non livré utilise `work--pending` et la mention « Projet en cours », sans visuel ni lien, et n'est pas ajouté aux données structurées.
+- `realisations.css` et `realisations.js` sont appelés avec `?v=AAAAMMJJ` sur cette page : changer la date à chaque modification, car le navigateur garde ces fichiers 4 h en cache.
+
 ## Header et footer communs
 
 Le header et le footer de la page d’accueil sont les références officielles du site. Ils sont conservés comme sources uniques dans `components/header.html` et `components/footer.html`. Pour les modifier, édite uniquement ces deux fichiers puis exécute `python sync-layout.py` depuis le dossier `impulzia` : le script synchronise toutes les pages HTML (liens internes absolus). Pour toute nouvelle page HTML, lance ce script après sa création afin qu’elle récupère exactement le même header et footer.

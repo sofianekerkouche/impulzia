@@ -58,3 +58,51 @@
     else if (mq.addListener) mq.addListener(setup);
   });
 })();
+
+/* ═══════════════════════════════════════════════
+   Filtres par secteur d'activité (catalogue uniquement).
+   Source unique : l'attribut data-sector de chaque projet,
+   dont sont déduits l'affichage et les compteurs.
+   Sans script, les filtres restent masqués et tout est visible.
+   ═══════════════════════════════════════════════ */
+(function initWorksFilters() {
+  const bar = document.querySelector('.works-filters');
+  const list = document.querySelector('.works-list-inner');
+  if (!bar || !list) return;
+
+  const buttons = Array.from(bar.querySelectorAll('.works-filter'));
+  const works = Array.from(list.querySelectorAll('.work[data-sector]'));
+  const status = document.querySelector('.works-filters-status');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const matching = (filter) => works.filter((work) => filter === 'all' || work.dataset.sector === filter);
+  let timer = 0;
+
+  function show(filter) {
+    const shown = matching(filter);
+    works.forEach((work) => {
+      work.hidden = !shown.includes(work);
+      work.classList.add('visible'); // plus d'apparition au défilement après un filtrage
+    });
+    list.classList.remove('is-switching');
+    status.textContent = shown.length + (shown.length > 1 ? ' projets affichés' : ' projet affiché');
+    window.dispatchEvent(new Event('scroll')); // recale la profondeur des visuels
+  }
+
+  buttons.forEach((button) => {
+    const filter = button.dataset.filter;
+    button.querySelector('.works-filter-count').textContent = matching(filter).length;
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      window.clearTimeout(timer);
+      if (reduced.matches) {
+        show(filter);
+      } else {
+        list.classList.add('is-switching');
+        timer = window.setTimeout(() => show(filter), 180);
+      }
+    });
+  });
+
+  bar.hidden = false;
+})();
