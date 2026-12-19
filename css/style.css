@@ -60,8 +60,8 @@ ul { list-style: none; }
   --muted:            #8899AA;        /* texte secondaire */
   --text-footer-link: #B8C5D3;
   --text-dialog:      #B5C2D0;
-  --placeholder:        rgba(136, 153, 170, 0.6);
-  --placeholder-select: rgba(136, 153, 170, 0.8);
+  --placeholder:        rgba(136, 153, 170, 0.9);
+  --placeholder-select: var(--placeholder);
   --legal-title:      #F5F8FC;
   --legal-heading:    #F3F7FB;
   --legal-intro:      #AEBDCD;
@@ -81,13 +81,13 @@ ul { list-style: none; }
   --border:    rgba(var(--overlay-rgb), 0.08);
   --separator: rgba(var(--overlay-rgb), 0.09);
   --divider:   rgba(148, 163, 184, 0.15);
-  --border-control: var(--border); /* contour des champs */
+  --border-control: #60738A;       /* contour des champs : 3:1 exigé */
   --dot-opacity:    0.55;          /* points inactifs du carrousel */
 
   /* Dégradés */
   --grad:        linear-gradient(135deg, #1A73E8 0%, #00D4AA 100%); /* décor */
   --grad-text:   linear-gradient(135deg, #1A73E8 0%, #00D4AA 100%); /* texte en dégradé */
-  --grad-action: linear-gradient(135deg, #1A73E8 0%, #00D4AA 100%); /* boutons, badges */
+  --grad-action: linear-gradient(135deg, #1767D2 0%, #07756E 100%); /* boutons, badges : texte blanc à 4,5:1 */
   --on-accent:   var(--clarity); /* texte posé sur --grad-action */
   --action-hover-filter: brightness(1.08);
 
@@ -107,8 +107,8 @@ ul { list-style: none; }
   --badge-dot-shadow: 0 0 8px var(--accent);
 
   /* Champs : focus */
-  --field-focus-border: rgba(var(--accent-rgb), 0.4);
-  --field-focus-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.08);
+  --field-focus-border: var(--focus-ring);
+  --field-focus-shadow: 0 0 0 1px var(--focus-ring), 0 0 0 4px rgba(var(--accent-rgb), 0.16);
 
   /* Ombres */
   --shadow-rest:       none; /* cartes au repos */
@@ -161,7 +161,7 @@ ul { list-style: none; }
   --status-error-text:     #F87171;
   --status-error-bg:       rgba(239, 68, 68, 0.08);
   --status-error-border:   rgba(239, 68, 68, 0.25);
-  --status-loading-text:   #64748B;
+  --status-loading-text:   #94A3B8;
   --status-loading-bg:     rgba(148, 163, 184, 0.10);
   --status-loading-border: rgba(148, 163, 184, 0.25);
 
@@ -246,7 +246,6 @@ ul { list-style: none; }
 
   /* Dégradés */
   --grad-text:           linear-gradient(135deg, #1A73E8 0%, #089080 100%);
-  --grad-action:         linear-gradient(135deg, #1767D2 0%, #07756E 100%);
   --action-hover-filter: brightness(0.92); /* éclaircir ferait passer le texte sous 4,5:1 */
 
   /* Bouton secondaire */

@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="css/style.css?v=b424c382" />
+  <link rel="stylesheet" href="css/style.css?v=be55d5cc" />
 </head>
 <body>
 
@@ -127,9 +127,9 @@
       </div>
 
       <!-- Visual -->
-      <div class="hero-visual reveal delay-2" aria-hidden="true">
+      <div class="hero-visual reveal delay-2">
         <div class="hero-logo-mark">
-          <svg class="hero-svg neural-articulated-svg" id="neural-svg" viewBox="0 0 360 360" fill="none" overflow="visible">
+          <svg class="hero-svg neural-articulated-svg" id="neural-svg" viewBox="0 0 360 360" fill="none" overflow="visible" aria-hidden="true">
             <defs>
               <linearGradient id="neural-grad" x1="0%" y1="100%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#1A73E8"/>
@@ -200,14 +200,14 @@
           </svg>
 
           <!-- Piliers d’Impulzia : affichés uniquement sur mobile -->
-          <div class="hero-mobile-pillars" aria-label="Les trois piliers d’Impulzia">
+          <div class="hero-mobile-pillars" aria-hidden="true">
             <span class="hero-mobile-pillar hero-mobile-pillar--web">Création web</span>
             <span class="hero-mobile-pillar hero-mobile-pillar--seo">SEO</span>
             <span class="hero-mobile-pillar hero-mobile-pillar--strategy">Stratégie digitale</span>
           </div>
 
           <!-- Floating showcase cards -->
-          <a href="/realisations/ecole-maternelle-lila" class="float-card float-card--1" aria-label="Voir la réalisation École Maternelle Lila">
+          <a href="/realisations/ecole-maternelle-lila" class="float-card float-card--1" aria-label="Création de site web ecolematernellelila.com, voir la réalisation École Maternelle Lila">
             <span class="float-card-icon">🏫</span>
             <div>
               <div class="float-card-title">Création de site web</div>
@@ -215,7 +215,7 @@
             </div>
           </a>
 
-          <a href="/realisations/le-rubiks-cube" class="float-card float-card--2" aria-label="Voir la réalisation Le Rubik’s Cube">
+          <a href="/realisations/le-rubiks-cube" class="float-card float-card--2" aria-label="Refonte digitale lerubikscube.com, voir la réalisation Le Rubik’s Cube">
             <span class="float-card-icon">🧩</span>
             <div>
               <div class="float-card-title">Refonte digitale</div>
@@ -527,7 +527,7 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label for="phone">Téléphone *</label>
+              <label for="phone">Téléphone <span class="form-optional">(facultatif)</span></label>
               <input type="tel" id="phone" name="phone" placeholder="Ex. : +213 555 12 34 56" autocomplete="tel" />
             </div>
             <div class="form-group">
@@ -589,8 +589,8 @@
               <line id="contact-link-e-c" x1="95" y1="100" x2="270" y2="80" stroke="rgba(0,212,170,0.2)" stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round"/>
               
               <!-- Primary trajectory links (Impulzia Logo backbone) -->
-              <line id="contact-link-a-b" x1="75" y1="285" x2="180" y2="180" stroke="url(#neural-grad)" stroke-width="5" stroke-linecap="round"/>
-              <line id="contact-link-b-c" x1="180" y1="180" x2="270" y2="80" stroke="url(#neural-grad)" stroke-width="5" stroke-linecap="round"/>
+              <line id="contact-link-a-b" x1="75" y1="285" x2="180" y2="180" stroke="url(#contact-neural-grad)" stroke-width="5" stroke-linecap="round"/>
+              <line id="contact-link-b-c" x1="180" y1="180" x2="270" y2="80" stroke="url(#contact-neural-grad)" stroke-width="5" stroke-linecap="round"/>
             </g>
 
             <!-- Synaptic light pulses -->
@@ -602,32 +602,32 @@
 
             <!-- Satellite Nodes (Articulated Synapses) -->
             <g id="contact-node-d" class="neural-node">
-              <circle cx="285" cy="230" r="16" fill="url(#node-glow-blue)"/>
+              <circle cx="285" cy="230" r="16" fill="url(#contact-node-glow-blue)"/>
               <circle cx="285" cy="230" r="9" fill="#1A73E8" opacity="0.9"/>
             </g>
             <g id="contact-node-e" class="neural-node">
-              <circle cx="95" cy="100" r="15" fill="url(#node-glow-teal)"/>
+              <circle cx="95" cy="100" r="15" fill="url(#contact-node-glow-teal)"/>
               <circle cx="95" cy="100" r="8" fill="#00D4AA" opacity="0.9"/>
             </g>
 
             <!-- Primary 3 Impulzia Nodes -->
             <!-- Node A (Impulse base) -->
             <g id="contact-node-a" class="neural-node">
-              <circle cx="75" cy="285" r="24" fill="url(#node-glow-blue)"/>
+              <circle cx="75" cy="285" r="24" fill="url(#contact-node-glow-blue)"/>
               <circle cx="75" cy="285" r="13" fill="#1A73E8"/>
               <circle cx="75" cy="285" r="5" fill="#FFFFFF" opacity="0.9"/>
             </g>
 
             <!-- Node B (Core joint) -->
             <g id="contact-node-b" class="neural-node">
-              <circle cx="180" cy="180" r="30" fill="url(#node-glow-blue)"/>
-              <circle cx="180" cy="180" r="18" fill="url(#neural-grad)"/>
+              <circle cx="180" cy="180" r="30" fill="url(#contact-node-glow-blue)"/>
+              <circle cx="180" cy="180" r="18" fill="url(#contact-neural-grad)"/>
               <circle cx="180" cy="180" r="6" fill="#FFFFFF" opacity="0.95"/>
             </g>
 
             <!-- Node C (Signal apex) -->
             <g id="contact-node-c" class="neural-node">
-              <circle cx="270" cy="80" r="42" fill="url(#node-glow-teal)"/>
+              <circle cx="270" cy="80" r="42" fill="url(#contact-node-glow-teal)"/>
               <circle cx="270" cy="80" r="23" fill="#00D4AA"/>
               <circle cx="270" cy="80" r="8" fill="#FFFFFF"/>
             </g>
