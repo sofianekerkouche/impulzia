@@ -51,7 +51,7 @@ Périmètre : les pages HTML de la racine et de `realisations/`, plus le modèle
 
 ## Thèmes
 
-DARK est le thème par défaut (`:root` dans `css/style.css`). LIGHT est en préparation : **le sélecteur est désactivé pour les visiteurs.**
+DARK est le thème par défaut (`:root` dans `css/style.css`). Les visiteurs peuvent passer en LIGHT avec le sélecteur du header ; leur choix est conservé.
 
 - **Couleurs :** chaque composant utilise un rôle CSS (`--text-body`, `--border-control`…). La section 2 de `:root` donne la valeur DARK, le bloc `[data-theme="light"]` la valeur LIGHT. Ne jamais écrire une couleur en dur dans un composant.
 - **Nouveau rôle :** l'ajouter dans `:root`, puis dans le bloc LIGHT si sa valeur diffère. Le footer LIGHT, sur fond bleu profond, redéfinit ses propres rôles.
@@ -59,8 +59,8 @@ DARK est le thème par défaut (`:root` dans `css/style.css`). LIGHT est en pré
 
 - `components/theme-init.html`, placé dans le `<head>` avant toute feuille de style, pose `data-theme="dark"` ou `"light"` sur `<html>` avant le premier rendu.
 - `initThemeToggle()` dans `js/main.js` gère le bouton, l'enregistrement (`localStorage`, clé `impulzia_theme`) et la synchronisation entre onglets. La préférence du système n'est jamais suivie.
-- **Interrupteur unique :** la ligne `var enabled = …` de `components/theme-init.html`. Le sélecteur n'est actif que sur `localhost` et `127.0.0.1`. Ailleurs, y compris sur les aperçus Cloudflare, le site reste en DARK et tout choix enregistré est ignoré.
-- **Activation publique, une fois LIGHT validé :** remplacer cette ligne par `var enabled = true;`, puis lancer `python sync-layout.py`.
+- **Interrupteur unique :** la ligne `var enabled = …` de `components/theme-init.html`. Avec `true`, le sélecteur est actif partout, y compris sur les aperçus Cloudflare.
+- **Désactivation :** remplacer cette ligne par `var enabled = false;`, puis lancer `python sync-layout.py`. Le site revient en DARK pour tous, sans sélecteur, et tout choix enregistré est ignoré.
 - Sans JavaScript, le site reste en DARK et le bouton est absent.
 
 ## Pages légales (version de travail)
