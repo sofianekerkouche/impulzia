@@ -15,6 +15,17 @@
       root.setAttribute('data-theme', theme);
     })(document.documentElement);
   </script>
+  <meta name="theme-color" content="#050C1A">
+  <script data-theme-color>
+    /* Source : components/theme-color.html. Couleur de la barre du navigateur : le --bg du thème actif (css/style.css). */
+    (function (root, meta) {
+      function sync() {
+        meta.content = root.getAttribute('data-theme') === 'light' ? '#F4F7FA' : '#050C1A';
+      }
+      sync();
+      new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    })(document.documentElement, document.querySelector('meta[name="theme-color"]'));
+  </script>
   <title>Laboratoire Dr GHANES — Étude de cas, site de laboratoire | Impulzia</title>
   <meta name="description" content="Étude de cas Impulzia : identité visuelle et site vitrine du Laboratoire Dr GHANES, à Tizi-Ouzou. Consultations d’hématologie, conseils aux patients et accès.">
   <meta name="robots" content="index,follow">

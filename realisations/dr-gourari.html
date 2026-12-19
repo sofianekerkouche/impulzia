@@ -15,6 +15,17 @@
       root.setAttribute('data-theme', theme);
     })(document.documentElement);
   </script>
+  <meta name="theme-color" content="#050C1A">
+  <script data-theme-color>
+    /* Source : components/theme-color.html. Couleur de la barre du navigateur : le --bg du thème actif (css/style.css). */
+    (function (root, meta) {
+      function sync() {
+        meta.content = root.getAttribute('data-theme') === 'light' ? '#F4F7FA' : '#050C1A';
+      }
+      sync();
+      new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    })(document.documentElement, document.querySelector('meta[name="theme-color"]'));
+  </script>
   <title>Dr M. Gourari — Étude de cas, site de dermatologue | Impulzia</title>
   <meta name="description" content="Étude de cas Impulzia : identité visuelle et site du Dr M. Gourari, dermatologue à Tizi-Ouzou. Services du cabinet, articles de vulgarisation et accès pratiques.">
   <meta name="robots" content="index,follow">

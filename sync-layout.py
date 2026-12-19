@@ -4,7 +4,8 @@
 Scope: the .html files at the root and directly inside realisations/, nothing
 else. functions/ (Locappart archive) and any other folder are never read.
 
-- components/header.html, components/footer.html, components/theme-init.html:
+- components/header.html, components/footer.html, components/theme-init.html,
+  components/theme-color.html:
   every public page, plus the case study template.
 - components/portfolio-cta.html: public pages that contain the shared
   portfolio CTA (<section class="portfolio-cta-shared" ...>).
@@ -42,6 +43,7 @@ def component(name):
 HEADER = component("header.html")
 FOOTER = component("footer.html")
 THEME_INIT = component("theme-init.html")
+THEME_COLOR = component("theme-color.html")
 PORTFOLIO_CTA = component("portfolio-cta.html")
 
 
@@ -69,6 +71,13 @@ def set_theme_init(html, page):
     return html
 
 
+def set_theme_color(html):
+    """One theme-color per page, right after the theme script that it follows."""
+    html = re.sub(r'[ \t]*<meta name="theme-color"[^>]*>\n', "", html)
+    html = re.sub(r'[ \t]*<script data-theme-color>[\s\S]*?</script>\n', "", html)
+    return html.replace(THEME_INIT, THEME_INIT + "\n  " + THEME_COLOR, 1)
+
+
 changed = []
 for page in PAGES + [TEMPLATE]:
     if CTA_ONLY and page == TEMPLATE:
@@ -79,7 +88,7 @@ for page in PAGES + [TEMPLATE]:
     if not CTA_ONLY:
         html = re.sub(r'<nav id="navbar"[\s\S]*?</nav>', lambda _: HEADER, html, count=1)
         html = re.sub(r'<footer class="footer"[\s\S]*?</footer>', lambda _: FOOTER, html, count=1)
-        html = stamp(set_theme_init(html, page))
+        html = stamp(set_theme_color(set_theme_init(html, page)))
     if page != TEMPLATE:  # the template keeps its empty CTA placeholder
         # The placeholder must start its line: a mention inside a comment or text never matches.
         html = re.sub(r'(?m)^([ \t]*)<section class="portfolio-cta-shared"[\s\S]*?</section>',

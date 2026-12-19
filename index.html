@@ -15,6 +15,17 @@
       root.setAttribute('data-theme', theme);
     })(document.documentElement);
   </script>
+  <meta name="theme-color" content="#050C1A">
+  <script data-theme-color>
+    /* Source : components/theme-color.html. Couleur de la barre du navigateur : le --bg du thème actif (css/style.css). */
+    (function (root, meta) {
+      function sync() {
+        meta.content = root.getAttribute('data-theme') === 'light' ? '#F4F7FA' : '#050C1A';
+      }
+      sync();
+      new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    })(document.documentElement, document.querySelector('meta[name="theme-color"]'));
+  </script>
   <meta name="description" content="Impulzia vous aide à créer et développer votre présence en ligne grâce à des sites performants, un référencement puissant et une stratégie sur mesure." />
   <meta name="keywords" content="agence web, création site internet, SEO, référencement, stratégie digitale, site vitrine" />
   <meta property="og:title" content="Impulzia — Le digital, au service de vos ambitions." />

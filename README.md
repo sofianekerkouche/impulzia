@@ -40,7 +40,7 @@ Cloudflare Pages publie tout le dépôt, sauf le dossier `functions/`. Une fiche
 
 Après toute modification dans `components/`, `css/` ou `js/`, et après la création d'une page, lancer `python sync-layout.py` depuis la racine du dépôt. Le script met à jour :
 
-- le header, le footer et le script de thème, dont les sources uniques sont `components/header.html`, `components/footer.html` et `components/theme-init.html` ;
+- le header, le footer, le script de thème et la couleur de la barre du navigateur, dont les sources uniques sont `components/header.html`, `components/footer.html`, `components/theme-init.html` et `components/theme-color.html` ;
 - le CTA commun du portfolio (`components/portfolio-cta.html`) ;
 - la version `?v=` de tous les liens CSS et JS. Elle est calculée à partir du contenu de chaque fichier : elle change seulement quand le fichier change, ce qui évite les anciennes copies gardées 4 h en cache.
 
@@ -55,7 +55,7 @@ DARK est le thème par défaut (`:root` dans `css/style.css`). LIGHT est en pré
 
 - **Couleurs :** chaque composant utilise un rôle CSS (`--text-body`, `--border-control`…). La section 2 de `:root` donne la valeur DARK, le bloc `[data-theme="light"]` la valeur LIGHT. Ne jamais écrire une couleur en dur dans un composant.
 - **Nouveau rôle :** l'ajouter dans `:root`, puis dans le bloc LIGHT si sa valeur diffère. Le footer LIGHT, sur fond bleu profond, redéfinit ses propres rôles.
-- **Reste à adapter au LIGHT :** les canvas de `js/main.js`, les SVG et la balise `theme-color`.
+- **Barre du navigateur :** `components/theme-color.html` contient la seule balise `theme-color` de chaque page et la fait suivre `data-theme`. Ses deux couleurs reprennent `--bg` : les changer ensemble.
 
 - `components/theme-init.html`, placé dans le `<head>` avant toute feuille de style, pose `data-theme="dark"` ou `"light"` sur `<html>` avant le premier rendu.
 - `initThemeToggle()` dans `js/main.js` gère le bouton, l'enregistrement (`localStorage`, clé `impulzia_theme`) et la synchronisation entre onglets. La préférence du système n'est jamais suivie.

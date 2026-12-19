@@ -15,6 +15,17 @@
       root.setAttribute('data-theme', theme);
     })(document.documentElement);
   </script>
+  <meta name="theme-color" content="#050C1A">
+  <script data-theme-color>
+    /* Source : components/theme-color.html. Couleur de la barre du navigateur : le --bg du thème actif (css/style.css). */
+    (function (root, meta) {
+      function sync() {
+        meta.content = root.getAttribute('data-theme') === 'light' ? '#F4F7FA' : '#050C1A';
+      }
+      sync();
+      new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    })(document.documentElement, document.querySelector('meta[name="theme-color"]'));
+  </script>
   <title>École Maternelle Lila — Étude de cas, site vitrine | Impulzia</title>
   <meta name="description" content="Création complète du site vitrine de l’École Maternelle Lila : conception, design et développement.">
   <meta name="robots" content="index,follow">
