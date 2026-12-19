@@ -376,24 +376,59 @@
    3. MOBILE MENU
    ══════════════════════════════════════════════ */
 (function initMobileMenu() {
+  const navbar   = document.getElementById('navbar');
   const burger   = document.getElementById('nav-burger');
   const navLinks = document.getElementById('nav-links');
-  if (!burger || !navLinks) return;
+  if (!navbar || !burger || !navLinks) return;
 
-  burger.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    burger.classList.toggle('open', isOpen);
-    burger.setAttribute('aria-expanded', String(isOpen));
-  });
+  const isOpen = () => navLinks.classList.contains('open');
+
+  function setOpen(open) {
+    navLinks.classList.toggle('open', open);
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation');
+  }
+
+  burger.addEventListener('click', () => setOpen(!isOpen()));
 
   // Close on link click
   navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      burger.classList.remove('open');
-      burger.setAttribute('aria-expanded', 'false');
-    });
+    link.addEventListener('click', () => setOpen(false));
   });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !isOpen()) return;
+    setOpen(false);
+    burger.focus();
+  });
+
+  // Focus moved on to the page: the open menu would cover it.
+  navbar.addEventListener('focusout', (e) => {
+    if (isOpen() && e.relatedTarget && !navbar.contains(e.relatedTarget)) setOpen(false);
+  });
+
+  // Tab follows the HTML order: links before the theme toggle on desktop (as
+  // written), right after the burger up to 1024px. CSS cannot change that order.
+  const desktop     = window.matchMedia('(min-width: 1025px)');
+  const nextDesktop = navLinks.nextElementSibling;
+
+  function placeLinks() {
+    if (desktop.matches) nextDesktop.before(navLinks);
+    else burger.after(navLinks);
+  }
+  placeLinks();
+
+  if (desktop.addEventListener) {
+    desktop.addEventListener('change', () => {
+      const focused = document.activeElement;
+      // Above 1024px the burger disappears: never leave the menu marked as open.
+      if (desktop.matches) setOpen(false);
+      placeLinks();
+      // Moving the list drops the focus of the link that had it.
+      if (navLinks.contains(focused)) focused.focus({ preventScroll: true });
+    });
+  }
 })();
 
 
