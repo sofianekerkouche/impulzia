@@ -1608,9 +1608,8 @@ a.contact-value:hover { color: var(--signal); }
 @media (max-width: 900px) {
   .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 38px; }
   .contact-form-column { order: 1; }
-  .contact-visual { order: 2; min-height: 300px; }
-  .contact-neural-mark { width: min(78%, 340px); }
-  .contact-brand { margin-top: -12px; }
+  /* Une seule colonne : l'illustration tomberait seule entre le formulaire et le footer. */
+  .contact-visual { display: none; }
 }
 
 
@@ -2107,10 +2106,6 @@ a.contact-value:hover { color: var(--signal); }
   .about-content { padding-left: 8px; padding-right: 2px; }
   .about-content .section-title.about-title { text-align: left !important; }
   .about-content > p.about-text { text-align: left !important; }
-
-  /* Réseau neuronal décoratif de la zone contact : moins encombrant */
-  .contact-visual { min-height: 220px; }
-  .contact-neural-mark { width: min(62%, 230px); }
 
   /* Footer : éviter que le contenu touche le bord de l'écran */
   .footer-grid, .footer-bottom { margin-left: 8px; margin-right: 8px; }

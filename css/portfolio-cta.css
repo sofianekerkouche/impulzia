@@ -76,12 +76,11 @@
   .pcta { grid-template-columns: minmax(0, 1fr) minmax(180px, 0.45fr); gap: 32px; }
 }
 
-/* ── Mobile : eyebrow, titre, bouton, puis réseau en signature ── */
+/* ── Mobile : eyebrow, titre, bouton. Le réseau, qui tomberait seul au-dessus du footer, est masqué ── */
 @media (max-width: 640px) {
   .portfolio-cta-shared { padding-top: 64px; }
   .pcta { grid-template-columns: 1fr; gap: 28px; }
   .pcta-title { font-size: clamp(2.1rem, 9.6vw, 2.8rem); }
   .pcta-btn { width: 100%; justify-content: center; }
-  .pcta-visual { justify-content: flex-end; }
-  .pcta-visual .neural-articulated-svg { width: 150px; }
+  .pcta-visual { display: none; }
 }
