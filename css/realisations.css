@@ -226,10 +226,10 @@
 .frame--phone {
   padding: clamp(3px, 0.7cqi, 8px);
   border-radius: clamp(12px, 2.5cqi, 30px);
-  background: #0A0F18;
+  background: var(--phone-frame); /* gris propre à chaque thème, comme sur l'accueil (style.css) */
   box-shadow: var(--shadow-phone);
 }
-.frame--phone img { aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: clamp(9px, 1.9cqi, 23px); }
+.frame--phone img { aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: clamp(9px, 1.9cqi, 23px); box-shadow: 0 0 0 1px var(--phone-edge); }
 
 /* Points clés (Tizipedia) */
 .work-points {
