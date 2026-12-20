@@ -89,13 +89,19 @@ ul { list-style: none; }
   --grad-text:   linear-gradient(135deg, #1A73E8 0%, #00D4AA 100%); /* texte en dégradé */
   --grad-action: linear-gradient(135deg, #1767D2 0%, #07756E 100%); /* boutons, badges : texte blanc à 4,5:1 */
   --on-accent:   var(--clarity); /* texte posé sur --grad-action */
+  --action-bg-hover:     var(--grad-action);
   --action-hover-filter: brightness(1.08);
+  --action-arrow:        currentColor;
+  --grad-avatar: linear-gradient(135deg, #1767D2 0%, #07756E 100%); /* initiales des avis, dans les deux thèmes */
+  --on-avatar:   var(--clarity);
 
   /* Bouton secondaire */
   --ghost-bg:           transparent;
   --ghost-border:       var(--border);
   --ghost-bg-hover:     var(--subtle);
   --ghost-border-hover: rgba(var(--overlay-rgb), 0.2);
+  --ghost-text-hover:   var(--text-strong);
+  --ghost-shadow:       none;
 
   /* Étiquettes et badge du hero */
   --tag-bg:           rgba(var(--accent-blue-rgb), 0.12);
@@ -120,6 +126,16 @@ ul { list-style: none; }
   --shadow-pill:       0 4px 18px rgba(0, 0, 0, 0.18);
   --shadow-frame:      0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 60px -28px rgba(0, 0, 0, 0.75);
   --shadow-phone:      0 0 0 1px rgba(255, 255, 255, 0.16), 0 30px 60px -24px rgba(0, 0, 0, 0.8);
+  --shadow-btn:        0 4px 20px var(--action-glow);
+  --shadow-btn-hover:  0 8px 30px var(--action-glow-hover);
+  --shadow-nav-cta:       0 4px 16px var(--action-glow);
+  --shadow-nav-cta-hover: 0 6px 24px var(--action-glow-hover);
+
+  /* Aperçus d'appareils des cartes de l'accueil */
+  --phone-frame:   linear-gradient(145deg, #A3AFBB 0%, #7C8896 100%); /* contour du smartphone */
+  --phone-edge:    rgba(5, 12, 26, 0.28); /* filet entre le contour et l'écran */
+  --device-stage:  linear-gradient(160deg, #12243C 0%, #0A1526 100%); /* fond des aperçus compacts */
+  --device-shadow: rgba(0, 0, 0, 0.6);
 
   /* Halos et lueurs */
   --glow-teal:         0 0 40px rgba(0, 212, 170, 0.25);
@@ -246,13 +262,21 @@ ul { list-style: none; }
 
   /* Dégradés */
   --grad-text:           linear-gradient(135deg, #1A73E8 0%, #089080 100%);
-  --action-hover-filter: brightness(0.92); /* éclaircir ferait passer le texte sous 4,5:1 */
+
+  /* Boutons : turquoise profond presque uni, qui glisse vers le bleu profond au survol.
+     Le voile est le même dans les deux états, seule la couleur de fond change (transition fluide). */
+  --grad-action:         linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 100%) #0A5C63;
+  --action-bg-hover:     linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 100%) #0C3F63;
+  --action-hover-filter: none;
+  --action-arrow:        #B4EEE2;
 
   /* Bouton secondaire */
   --ghost-bg:           #FFFFFF;
-  --ghost-border:       #BCC9D6;
-  --ghost-bg-hover:     #EAF0F5;
-  --ghost-border-hover: var(--border-control);
+  --ghost-border:       #B3C6CF;
+  --ghost-bg-hover:     #EDF6F6;
+  --ghost-border-hover: #0A5C63;
+  --ghost-text-hover:   #0A5C63;
+  --ghost-shadow:       0 1px 2px rgba(3, 38, 70, 0.06);
 
   /* Étiquettes et badge du hero */
   --tag-bg:           #DDF5EF;
@@ -277,14 +301,22 @@ ul { list-style: none; }
   --shadow-pill:       0 3px 12px rgba(3, 38, 70, 0.1);
   --shadow-frame:      0 0 0 1px rgba(3, 38, 70, 0.1), 0 24px 48px -24px rgba(3, 38, 70, 0.3);
   --shadow-phone:      0 0 0 1px rgba(3, 38, 70, 0.14), 0 24px 44px -20px rgba(3, 38, 70, 0.35);
+  --shadow-btn:        inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 2px rgba(3, 38, 70, 0.16), 0 8px 18px -8px rgba(3, 48, 70, 0.38);
+  --shadow-btn-hover:  inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 4px rgba(3, 38, 70, 0.14), 0 14px 26px -10px rgba(3, 48, 70, 0.42);
+  --shadow-nav-cta:       inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 3px rgba(3, 38, 70, 0.18);
+  --shadow-nav-cta-hover: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 14px -6px rgba(3, 48, 70, 0.4);
+
+  /* Aperçus d'appareils */
+  --phone-frame:   linear-gradient(145deg, #E6ECF1 0%, #C2CDD7 100%);
+  --phone-edge:    rgba(3, 38, 70, 0.14);
+  --device-stage:  linear-gradient(160deg, #EDF3F7 0%, #DDE8EE 100%);
+  --device-shadow: rgba(3, 38, 70, 0.28);
 
   /* Halos et lueurs */
   --glow-teal:         0 0 0 transparent;
   --glow-node:         none;
   --logo-hover-filter: none;
   --wordmark-shadow:   none;
-  --action-glow:       rgba(23, 103, 210, 0.2);
-  --action-glow-hover: rgba(23, 103, 210, 0.28);
   --halo-blue:         rgba(26, 115, 232, 0.1);
   --halo-teal:         rgba(0, 212, 170, 0.12);
   --halo-blue-hero:    rgba(26, 115, 232, 0.13);
@@ -323,17 +355,20 @@ ul { list-style: none; }
   --status-loading-border: #B4D0F5;
 }
 
-/* Footer bleu profond : les mêmes rôles, pour un fond sombre. */
+/* Footer bleu-gris clair : un ton sous le fond de page, textes bleu profond.
+   Les mêmes rôles, assombris pour garder leur contraste sur ce fond. */
 [data-theme="light"] .footer {
-  --bg-alt:           #032646;
-  --border:           rgba(255, 255, 255, 0.14);
-  --text-strong:      #FFFFFF;
-  --muted:            #B8C9D9;
-  --text-footer-link: #B8C9D9;
-  --accent-text:      #5FE3C8;
-  --link:             #5FE3C8;
-  --focus-ring:       #00D4AA;
+  --border:           #C3D1DC;
+  --text-strong:      #0B2C48;
+  --muted:            #43586C;
+  --text-footer-link: #17384F;
+  --accent-text:      #07655F;
+  --link:             var(--accent-text);
+  background: linear-gradient(180deg, #E4ECF2 0%, #D9E4EB 100%);
 }
+[data-theme="light"] .footer-heading { color: var(--text-strong); }
+[data-theme="light"] .footer a:not(.nav-logo):hover { color: var(--accent-text); }
+[data-theme="light"] .footer a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 3px; }
 
 /* Illustration neuronale et icônes de services : leurs couleurs sont écrites dans les SVG.
    Le logo garde les siennes. */
@@ -355,6 +390,8 @@ ul { list-style: none; }
   transform: none;
   cursor: not-allowed;
 }
+/* Anneau détaché du bouton : le bleu ne touche pas le turquoise. */
+[data-theme="light"] :is(.btn, .nav-cta):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 
 /* ── BASE ───────────────────────────────────── */
 body {
@@ -553,21 +590,24 @@ h1, h2, h3, h4, h5, h6 {
 .btn--primary {
   background: var(--grad-action);
   color: var(--on-accent);
-  box-shadow: 0 4px 20px var(--action-glow);
+  box-shadow: var(--shadow-btn);
 }
 .btn--primary:hover {
+  background: var(--action-bg-hover);
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px var(--action-glow-hover);
+  box-shadow: var(--shadow-btn-hover);
   filter: var(--action-hover-filter);
 }
 .btn--ghost {
   background: var(--ghost-bg);
   color: var(--text-strong);
   border: 1px solid var(--ghost-border);
+  box-shadow: var(--ghost-shadow);
 }
 .btn--ghost:hover {
   border-color: var(--ghost-border-hover);
   background: var(--ghost-bg-hover);
+  color: var(--ghost-text-hover);
   transform: translateY(-2px);
 }
 .btn--full { width: 100%; justify-content: center; }
@@ -576,6 +616,7 @@ h1, h2, h3, h4, h5, h6 {
   transition: transform var(--transition);
   display: inline-block;
 }
+.btn--primary .btn-arrow { color: var(--action-arrow); }
 .btn:hover .btn-arrow { transform: translateX(4px); }
 
 /* ── TAGS ───────────────────────────────────── */
@@ -663,12 +704,13 @@ h1, h2, h3, h4, h5, h6 {
   padding: 9px 20px !important;
   border-radius: 8px !important;
   font-weight: 600 !important;
-  box-shadow: 0 4px 16px var(--action-glow);
+  box-shadow: var(--shadow-nav-cta);
   transition: var(--transition) !important;
 }
 .nav-cta:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 24px var(--action-glow-hover) !important;
+  background: var(--action-bg-hover) !important;
+  box-shadow: var(--shadow-nav-cta-hover) !important;
   filter: var(--action-hover-filter);
 }
 /* Theme toggle: absent unless the head script enables it (html[data-theme-switch]);
@@ -1099,8 +1141,36 @@ h1, h2, h3, h4, h5, h6 {
 }
 /* La carte porte déjà l'apparition .reveal : seul le survol change ces propriétés. */
 .selection-item:hover { border-color: rgba(var(--accent-rgb), 0.3); box-shadow: var(--shadow-card); }
-.selection-shot { grid-column: 1 / -1; overflow: hidden; border-bottom: 1px solid var(--border); }
-.selection-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 0.7s var(--ease); }
+/* Ordinateur en arrière-plan, smartphone devant, en bas à droite.
+   Les proportions (80 % et 22 %) suivent celles de vrais écrans, 1440 et 390 px. */
+.selection-shot {
+  --shadow-frame: 0 0 0 1px rgba(var(--overlay-rgb), 0.1), 0 10px 20px -10px var(--device-shadow);
+  --shadow-phone: 0 0 0 1px rgba(var(--overlay-rgb), 0.14), 0 8px 18px -4px var(--device-shadow);
+  grid-column: 1 / -1;
+  position: relative;
+  container-type: inline-size;
+  border-bottom: 1px solid var(--border);
+  background: var(--device-stage);
+}
+.selection-pair { position: relative; padding: 5cqi 5cqi 7.5cqi; }
+/* Cadres propres à l'accueil : le portfolio garde les siens (realisations.css). */
+.selection-pair .frame { position: relative; overflow: hidden; transition: translate 0.5s var(--ease); }
+.selection-pair .frame img { display: block; width: 100%; height: auto; object-fit: cover; object-position: top; }
+.selection-pair .frame--desktop { width: 89%; border-radius: 5px; background: #EEF1F4; box-shadow: var(--shadow-frame); }
+.selection-pair .frame--desktop img { aspect-ratio: 16 / 10; }
+.selection-pair .frame-bar { display: flex; align-items: center; gap: 1.2cqi; height: 4cqi; min-height: 9px; padding: 0 2.4cqi; background: #EEF1F4; }
+.selection-pair .frame-bar i { width: 1.3cqi; height: 1.3cqi; min-width: 3px; min-height: 3px; border-radius: 50%; background: #C9D1DA; }
+.selection-pair .frame--phone {
+  position: absolute;
+  right: 5cqi;
+  bottom: 4cqi;
+  width: 22%;
+  padding: max(2px, 0.9cqi);
+  border-radius: 3.4cqi;
+  background: var(--phone-frame);
+  box-shadow: var(--shadow-phone);
+}
+.selection-pair .frame--phone img { aspect-ratio: 390 / 844; border-radius: 2.5cqi; box-shadow: 0 0 0 1px var(--phone-edge); }
 .selection-text { min-width: 0; padding: 16px 0 18px 20px; }
 .selection-name { font-size: 1.08rem; line-height: 1.3; letter-spacing: -0.02em; }
 .selection-link { color: var(--text-strong); transition: color var(--transition); }
@@ -1116,25 +1186,26 @@ h1, h2, h3, h4, h5, h6 {
   .selection-item:has(.selection-link:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 }
 .selection-item:hover .selection-link { color: var(--accent-text); }
-.selection-item:hover .selection-shot img { transform: scale(1.03); }
+.selection-item:hover .frame--phone { translate: 0 -5px; }
+.selection-item:hover .frame--desktop { translate: 0 2px; }
 .selection-item:hover .selection-arrow { transform: translateX(4px); }
 .selection-cta { display: flex; justify-content: center; margin-top: 40px; }
 @media (max-width: 640px) {
-  /* Lignes compactes : vignette à gauche, nom à droite. */
+  /* Lignes compactes : aperçus à gauche, nom à droite. */
   .selection-header { margin-bottom: 32px; }
   .selection-grid { grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 14px; }
-  .selection-item { grid-template-columns: 40% minmax(0, 1fr) auto; align-content: stretch; }
-  .selection-shot { grid-column: auto; align-self: stretch; border-right: 1px solid var(--border); border-bottom: 0; }
-  .selection-shot img { height: 100%; }
-  .selection-text { padding: 12px 0 12px 14px; }
+  .selection-item { grid-template-columns: 58% minmax(0, 1fr); align-content: stretch; }
+  .selection-shot { grid-column: auto; align-self: stretch; display: grid; align-items: center; border-right: 1px solid var(--border); border-bottom: 0; }
+  .selection-text { padding: 12px 10px 12px 14px; }
   .selection-name { font-size: 1rem; }
-  .selection-arrow { padding: 0 14px 0 8px; }
+  .selection-arrow { display: none; }
   .selection-cta { margin-top: 28px; }
   .selection-cta .btn { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .selection-link, .selection-arrow, .selection-shot img { transition: none; }
-  .selection-item:hover .selection-shot img, .selection-item:hover .selection-arrow { transform: none; }
+  .selection-link, .selection-arrow, .selection-pair .frame { transition: none; }
+  .selection-item:hover .frame { translate: none; }
+  .selection-item:hover .selection-arrow { transform: none; }
 }
 
 /* ════════════════════════════════════════════════
@@ -1226,14 +1297,14 @@ h1, h2, h3, h4, h5, h6 {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--grad-action);
+  background: var(--grad-avatar);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-head);
   font-weight: 700;
   font-size: 0.8rem;
-  color: var(--on-accent);
+  color: var(--on-avatar);
   flex-shrink: 0;
 }
 .testimonial-name {
@@ -2196,7 +2267,7 @@ a.contact-value:hover { color: var(--signal); }
 .cookie-btn--primary,
 .cookie-btn--outline { min-width: 132px; }
 .cookie-btn--primary { background: var(--grad-action); color: var(--on-accent); }
-.cookie-btn--primary:hover { filter: var(--action-hover-filter); }
+.cookie-btn--primary:hover { background: var(--action-bg-hover); filter: var(--action-hover-filter); }
 .cookie-btn--outline { background: transparent; color: var(--text-strong); border-color: rgba(var(--overlay-rgb), 0.35); }
 .cookie-btn--outline:hover { background: var(--subtle); border-color: rgba(var(--overlay-rgb), 0.6); }
 .cookie-btn--ghost { background: transparent; color: var(--text-dialog); margin-right: auto; padding-left: 4px; padding-right: 4px; text-decoration: underline; text-underline-offset: 3px; }
