@@ -38,8 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="css/style.css?v=a2c745e2" />
-  <link rel="stylesheet" href="css/realisations.css?v=0696d924" />
+  <link rel="stylesheet" href="css/style.css?v=a2c31184" />
 </head>
 <body>
 
@@ -70,6 +69,8 @@
         <li><a href="/realisations/">Nos réalisations</a></li>
       </ul>
 
+      <a href="/#contact" class="nav-cta">Démarrer un projet</a>
+
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Thème sombre actif. Activer le thème clair">
         <svg class="theme-toggle-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4.2"/>
@@ -79,8 +80,6 @@
           <path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/>
         </svg>
       </button>
-
-      <a href="/#contact" class="nav-cta">Démarrer un projet</a>
 
       <button class="nav-burger" id="nav-burger" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span><span></span>
@@ -349,69 +348,56 @@
   <!-- ══════════════════════════════════════════
        NOS RÉALISATIONS — sélection
        Trois projets de /realisations/, choisis pour la variété de leurs secteurs.
-       Cadres des captures : composant de css/realisations.css.
+       Simple aperçu : la présentation complète est sur /realisations/.
   ══════════════════════════════════════════ -->
   <section id="realisations" class="section section--animated-bg" aria-labelledby="selection-title">
     <div class="pricing-glow pricing-glow--blue" aria-hidden="true"></div>
     <div class="pricing-glow pricing-glow--teal" aria-hidden="true"></div>
     <div class="container">
 
-      <header class="selection-header reveal">
-        <h2 id="selection-title" class="section-title selection-title">Nos réalisations</h2>
-        <p class="section-desc selection-intro">Une sélection de projets pensés pour le métier et le public de chacun.</p>
+      <header class="section-header selection-header reveal">
+        <h2 id="selection-title" class="section-title services-title">Des projets pensés<br><span class="gradient-text">pour le métier et le public de chacun.</span></h2>
       </header>
 
       <div class="selection-grid">
 
-        <article class="selection-item selection-item--lead reveal">
-          <div class="device-pair">
-            <div class="frame frame--desktop layer layer--back">
-              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame-url">laboratoire-ghanes.com</span></div>
-              <img src="assets/realisations/laboratoire-ghanes/accueil-desktop-900.webp" srcset="assets/realisations/laboratoire-ghanes/accueil-desktop-900.webp 900w, assets/realisations/laboratoire-ghanes/accueil-desktop.webp 1600w" sizes="(min-width: 900px) 52vw, 70vw" width="900" height="563" loading="lazy" decoding="async" alt="Page d’accueil du site du Laboratoire Dr GHANES, à Tizi-Ouzou, sur ordinateur">
-            </div>
-            <div class="frame frame--phone layer layer--front">
-              <img src="assets/realisations/laboratoire-ghanes/accueil-mobile-360.webp" srcset="assets/realisations/laboratoire-ghanes/accueil-mobile-360.webp 360w, assets/realisations/laboratoire-ghanes/accueil-mobile.webp 780w" sizes="(min-width: 900px) 14vw, 24vw" width="360" height="779" loading="lazy" decoding="async" alt="Page d’accueil du site du Laboratoire Dr GHANES sur smartphone">
-            </div>
-          </div>
-          <div class="selection-text">
-            <h3 class="selection-name">Laboratoire Dr&nbsp;GHANES</h3>
-            <p class="selection-domain">Analyses médicales · Identité visuelle et site web</p>
-            <a class="selection-link" href="/realisations/laboratoire-ghanes">Découvrir le projet<span class="visually-hidden"> Laboratoire Dr GHANES</span> <span class="selection-arrow" aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
         <article class="selection-item reveal">
           <div class="selection-shot">
-            <div class="frame frame--desktop">
-              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame-url">gourari-dermatologue.com</span></div>
-              <img src="assets/realisations/dr-gourari/accueil-desktop-900.webp" srcset="assets/realisations/dr-gourari/accueil-desktop-900.webp 900w, assets/realisations/dr-gourari/accueil-desktop.webp 1600w" sizes="(min-width: 769px) 46vw, 92vw" width="900" height="563" loading="lazy" decoding="async" alt="Page d’accueil du site du Dr M. Gourari, dermatologue à Tizi-Ouzou, sur ordinateur">
-            </div>
+            <img src="assets/realisations/laboratoire-ghanes/accueil-desktop-900.webp" srcset="assets/realisations/laboratoire-ghanes/accueil-desktop-900.webp 900w, assets/realisations/laboratoire-ghanes/accueil-desktop.webp 1600w" sizes="(min-width: 1200px) 380px, (min-width: 641px) 31vw, 40vw" width="900" height="563" loading="lazy" decoding="async" alt="Page d’accueil du site du Laboratoire Dr GHANES, à Tizi-Ouzou">
           </div>
           <div class="selection-text">
-            <h3 class="selection-name">Dr&nbsp;M.&nbsp;Gourari</h3>
-            <p class="selection-domain">Dermatologie · Identité visuelle et site web</p>
-            <a class="selection-link" href="/realisations/dr-gourari">Découvrir le projet<span class="visually-hidden"> Dr M. Gourari</span> <span class="selection-arrow" aria-hidden="true">→</span></a>
+            <h3 class="selection-name"><a class="selection-link" href="/realisations/laboratoire-ghanes">Laboratoire Dr&nbsp;GHANES</a></h3>
+            <p class="selection-domain">Analyses médicales</p>
           </div>
+          <span class="selection-arrow" aria-hidden="true">→</span>
         </article>
 
         <article class="selection-item reveal delay-1">
           <div class="selection-shot">
-            <div class="frame frame--desktop">
-              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame-url">ecolematernellelila.com</span></div>
-              <img src="assets/realisations/lila/accueil-desktop-2026-900.webp" srcset="assets/realisations/lila/accueil-desktop-2026-900.webp 900w, assets/realisations/lila/accueil-desktop-2026.webp 1600w" sizes="(min-width: 769px) 46vw, 92vw" width="900" height="562" loading="lazy" decoding="async" alt="Page d’accueil du site de l’École Maternelle Lila sur ordinateur : crèche et école maternelle à Tizi-Ouzou">
-            </div>
+            <img src="assets/realisations/dr-gourari/accueil-desktop-900.webp" srcset="assets/realisations/dr-gourari/accueil-desktop-900.webp 900w, assets/realisations/dr-gourari/accueil-desktop.webp 1600w" sizes="(min-width: 1200px) 380px, (min-width: 641px) 31vw, 40vw" width="900" height="563" loading="lazy" decoding="async" alt="Page d’accueil du site du Dr M. Gourari, dermatologue à Tizi-Ouzou">
           </div>
           <div class="selection-text">
-            <h3 class="selection-name">École Maternelle Lila</h3>
-            <p class="selection-domain">Éducation · Création de site web</p>
-            <a class="selection-link" href="/realisations/ecole-maternelle-lila">Découvrir le projet<span class="visually-hidden"> École Maternelle Lila</span> <span class="selection-arrow" aria-hidden="true">→</span></a>
+            <h3 class="selection-name"><a class="selection-link" href="/realisations/dr-gourari">Dr&nbsp;M.&nbsp;Gourari</a></h3>
+            <p class="selection-domain">Dermatologie</p>
           </div>
+          <span class="selection-arrow" aria-hidden="true">→</span>
+        </article>
+
+        <article class="selection-item reveal delay-2">
+          <div class="selection-shot">
+            <img src="assets/realisations/lila/accueil-desktop-2026-900.webp" srcset="assets/realisations/lila/accueil-desktop-2026-900.webp 900w, assets/realisations/lila/accueil-desktop-2026.webp 1600w" sizes="(min-width: 1200px) 380px, (min-width: 641px) 31vw, 40vw" width="900" height="562" loading="lazy" decoding="async" alt="Page d’accueil du site de l’École Maternelle Lila : crèche et école maternelle à Tizi-Ouzou">
+          </div>
+          <div class="selection-text">
+            <h3 class="selection-name"><a class="selection-link" href="/realisations/ecole-maternelle-lila">École Maternelle Lila</a></h3>
+            <p class="selection-domain">Éducation</p>
+          </div>
+          <span class="selection-arrow" aria-hidden="true">→</span>
         </article>
 
       </div>
 
       <div class="selection-cta reveal">
-        <a href="/realisations/" class="btn btn--ghost">Découvrir toutes nos réalisations <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <a href="/realisations/" class="btn btn--primary">Découvrir toutes nos réalisations <span class="btn-arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -663,6 +649,6 @@
   </footer>
 
   <script src="js/consent.js?v=6f2f604a"></script>
-  <script src="js/main.js?v=ae4751c0"></script>
+  <script src="js/main.js?v=2eca4e4a"></script>
 </body>
 </html>

@@ -408,24 +408,25 @@
     if (isOpen() && e.relatedTarget && !navbar.contains(e.relatedTarget)) setOpen(false);
   });
 
-  // Tab follows the HTML order: links before the theme toggle on desktop (as
+  // Tab follows the HTML order: links after the logo on desktop (as
   // written), right after the burger up to 1024px. CSS cannot change that order.
   // Up to 768px the header has no room for the CTA: it becomes the last menu item.
   const desktop     = window.matchMedia('(min-width: 1025px)');
   const phone       = window.matchMedia('(max-width: 768px)');
-  const nextDesktop = navLinks.nextElementSibling;
+  const beforeLinks = navLinks.previousElementSibling;
+  const afterCta    = navbar.querySelector('.theme-toggle');
   const cta         = navbar.querySelector('.nav-cta');
   const ctaItem     = document.createElement('li');
 
   function placeLinks() {
-    if (desktop.matches) nextDesktop.before(navLinks);
+    if (desktop.matches) beforeLinks.after(navLinks);
     else burger.after(navLinks);
     if (!cta) return;
     if (phone.matches) {
       ctaItem.append(cta);
       navLinks.append(ctaItem);
     } else {
-      burger.before(cta);
+      (afterCta || burger).before(cta);
       ctaItem.remove();
     }
   }

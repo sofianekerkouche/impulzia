@@ -1076,64 +1076,65 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ════════════════════════════════════════════════
    HOMEPAGE — SÉLECTION DE RÉALISATIONS
-   Cadres .frame et .device-pair : css/realisations.css
    ════════════════════════════════════════════════ */
-.selection-header { max-width: 640px; margin-bottom: clamp(40px, 4.5vw, 60px); }
-.selection-title { letter-spacing: -0.035em; }
-.selection-intro { margin: 0; line-height: 1.7; }
+.selection-header { margin-bottom: 44px; }
+.selection-header .section-title { max-width: 960px; margin-bottom: 0; }
 .selection-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(56px, 6vw, 84px) clamp(28px, 4vw, 56px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 28px);
 }
-.selection-item { position: relative; min-width: 0; }
-.selection-shot { container-type: inline-size; }
-.selection-text { margin-top: 26px; }
-.selection-name { color: var(--text-strong); font-size: clamp(1.35rem, 1.9vw, 1.65rem); line-height: 1.2; letter-spacing: -0.03em; }
-.selection-domain { margin-top: 8px; color: var(--muted); font-size: 0.95rem; line-height: 1.6; text-wrap: balance; }
-.selection-link {
-  display: inline-block;
-  margin-top: 18px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid rgba(var(--accent-rgb), 0.45);
-  color: var(--text-strong);
-  font-family: var(--font-head);
-  font-size: 0.95rem;
-  font-weight: 600;
-  transition: color var(--transition), border-color var(--transition);
-}
-/* Lien étiré : tout le projet est cliquable, un seul arrêt clavier. */
-.selection-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
-.selection-link:focus-visible { outline: none; }
-.selection-link:focus-visible::after { outline: 2px solid var(--focus-ring); outline-offset: 8px; border-radius: 6px; }
-.selection-arrow { display: inline-block; margin-left: 6px; transition: transform var(--transition); }
-.selection-item:hover .selection-link, .selection-link:focus-visible { color: var(--accent-text); border-color: var(--accent); }
-.selection-item:hover .selection-arrow, .selection-link:focus-visible .selection-arrow { transform: translateX(5px); }
-.selection-item .frame img { transition: transform 0.7s var(--ease); }
-.selection-item:hover .selection-shot .frame img { transform: scale(1.015); }
-/* Premier projet : pleine largeur, texte à côté de l'aperçu. */
-.selection-item--lead {
-  grid-column: 1 / -1;
+.selection-item {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr);
-  gap: clamp(28px, 4vw, 56px);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-card-deep);
+  box-shadow: var(--shadow-rest);
 }
-.selection-item--lead .selection-text { margin: 0 0 8px; }
-.selection-item--lead .selection-name { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
-.selection-cta { display: flex; justify-content: center; margin-top: clamp(48px, 5.5vw, 72px); }
-@media (max-width: 900px) {
-  .selection-item--lead { grid-template-columns: 1fr; gap: 26px; }
-  .selection-item--lead .selection-text { margin: 0; }
+/* La carte porte déjà l'apparition .reveal : seul le survol change ces propriétés. */
+.selection-item:hover { border-color: rgba(var(--accent-rgb), 0.3); box-shadow: var(--shadow-card); }
+.selection-shot { grid-column: 1 / -1; overflow: hidden; border-bottom: 1px solid var(--border); }
+.selection-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 0.7s var(--ease); }
+.selection-text { min-width: 0; padding: 16px 0 18px 20px; }
+.selection-name { font-size: 1.08rem; line-height: 1.3; letter-spacing: -0.02em; }
+.selection-link { color: var(--text-strong); transition: color var(--transition); }
+.selection-domain { margin-top: 3px; color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+.selection-arrow { padding: 0 20px 0 12px; color: var(--accent-text); transition: transform var(--transition); }
+/* Lien étiré : toute la carte est cliquable, un seul arrêt clavier. */
+.selection-link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.selection-link:focus-visible { outline: none; }
+.selection-link:focus-visible::after { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+@supports selector(:has(a)) {
+  /* Around the card rather than over its image. */
+  .selection-link:focus-visible::after { outline: none; }
+  .selection-item:has(.selection-link:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 }
+.selection-item:hover .selection-link { color: var(--accent-text); }
+.selection-item:hover .selection-shot img { transform: scale(1.03); }
+.selection-item:hover .selection-arrow { transform: translateX(4px); }
+.selection-cta { display: flex; justify-content: center; margin-top: 40px; }
 @media (max-width: 640px) {
-  .selection-grid { grid-template-columns: 1fr; gap: 52px; }
-  .selection-text { margin-top: 22px; }
+  /* Lignes compactes : vignette à gauche, nom à droite. */
+  .selection-header { margin-bottom: 32px; }
+  .selection-grid { grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 14px; }
+  .selection-item { grid-template-columns: 40% minmax(0, 1fr) auto; align-content: stretch; }
+  .selection-shot { grid-column: auto; align-self: stretch; border-right: 1px solid var(--border); border-bottom: 0; }
+  .selection-shot img { height: 100%; }
+  .selection-text { padding: 12px 0 12px 14px; }
+  .selection-name { font-size: 1rem; }
+  .selection-arrow { padding: 0 14px 0 8px; }
+  .selection-cta { margin-top: 28px; }
   .selection-cta .btn { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .selection-link, .selection-arrow, .selection-item .frame img { transition: none; }
-  .selection-item:hover .frame img, .selection-item:hover .selection-arrow { transform: none; }
+  .selection-link, .selection-arrow, .selection-shot img { transition: none; }
+  .selection-item:hover .selection-shot img, .selection-item:hover .selection-arrow { transform: none; }
 }
 
 /* ════════════════════════════════════════════════
@@ -1655,20 +1656,15 @@ a.contact-value:hover { color: var(--signal); }
 }
 
 
-/* Header: brand left, theme toggle, project CTA and burger grouped right.
-   Above 1024px the navigation is centered; below, the burger replaces it. */
+/* Header: brand left; navigation, project CTA and theme toggle grouped right.
+   Up to 1024px the burger replaces the navigation, after the toggle. */
 #navbar .nav-inner { gap: 16px; }
 #navbar .nav-logo { margin-right: auto; }
 #navbar .nav-cta { flex-shrink: 0; }
 @media (min-width: 1025px) {
-  #navbar .nav-inner { position: relative; }
-  #navbar .nav-links {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    justify-content: center;
-    white-space: nowrap;
-  }
+  #navbar .nav-links { white-space: nowrap; }
+  /* The round button is wider than its icon: aligns the icon with the page edge. */
+  #navbar .theme-toggle { margin: 0 -12px 0 -4px; }
 }
 
 /* Footer: three balanced columns with compact line icons. */
