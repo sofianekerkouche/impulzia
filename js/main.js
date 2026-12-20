@@ -393,8 +393,8 @@
   burger.addEventListener('click', () => setOpen(!isOpen()));
 
   // Close on link click
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => setOpen(false));
+  navLinks.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setOpen(false);
   });
 
   document.addEventListener('keydown', (e) => {
@@ -410,24 +410,38 @@
 
   // Tab follows the HTML order: links before the theme toggle on desktop (as
   // written), right after the burger up to 1024px. CSS cannot change that order.
+  // Up to 768px the header has no room for the CTA: it becomes the last menu item.
   const desktop     = window.matchMedia('(min-width: 1025px)');
+  const phone       = window.matchMedia('(max-width: 768px)');
   const nextDesktop = navLinks.nextElementSibling;
+  const cta         = navbar.querySelector('.nav-cta');
+  const ctaItem     = document.createElement('li');
 
   function placeLinks() {
     if (desktop.matches) nextDesktop.before(navLinks);
     else burger.after(navLinks);
+    if (!cta) return;
+    if (phone.matches) {
+      ctaItem.append(cta);
+      navLinks.append(ctaItem);
+    } else {
+      burger.before(cta);
+      ctaItem.remove();
+    }
   }
   placeLinks();
 
   if (desktop.addEventListener) {
-    desktop.addEventListener('change', () => {
+    const onChange = () => {
       const focused = document.activeElement;
       // Above 1024px the burger disappears: never leave the menu marked as open.
       if (desktop.matches) setOpen(false);
       placeLinks();
-      // Moving the list drops the focus of the link that had it.
-      if (navLinks.contains(focused)) focused.focus({ preventScroll: true });
-    });
+      // Moving a link drops its focus.
+      if (navLinks.contains(focused) || focused === cta) focused.focus({ preventScroll: true });
+    };
+    desktop.addEventListener('change', onChange);
+    phone.addEventListener('change', onChange);
   }
 })();
 

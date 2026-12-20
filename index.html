@@ -38,7 +38,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="css/style.css?v=be55d5cc" />
+  <link rel="stylesheet" href="css/style.css?v=a2c745e2" />
+  <link rel="stylesheet" href="css/realisations.css?v=0696d924" />
 </head>
 <body>
 
@@ -66,9 +67,7 @@
       </a>
 
       <ul class="nav-links" id="nav-links" role="list">
-        <li><a href="/#services">Notre expertise</a></li>
         <li><a href="/realisations/">Nos réalisations</a></li>
-        <li><a href="/#tarifs">Formules &amp; Tarifs</a></li>
       </ul>
 
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Thème sombre actif. Activer le thème clair">
@@ -103,11 +102,6 @@
 
       <!-- Content -->
       <div class="hero-content">
-        <div class="hero-badge reveal">
-          <span class="badge-dot" aria-hidden="true"></span>
-          Création web &bull; SEO &bull; Stratégie digitale
-        </div>
-
         <h1 class="hero-title reveal delay-1">
           Le digital,<br>
           <span class="gradient-text">au service<br>de vos ambitions.</span>
@@ -118,8 +112,8 @@
         </p>
 
         <div class="hero-actions reveal delay-3">
-          <a href="#tarifs" class="btn btn--primary" id="hero-cta-tarifs">
-            Voir nos offres <span class="btn-arrow" aria-hidden="true">→</span>
+          <a href="#realisations" class="btn btn--primary" id="hero-cta-realisations">
+            Voir nos réalisations <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
           <a href="#contact" class="btn btn--ghost" id="hero-cta-contact">Démarrer mon projet</a>
         </div>
@@ -352,103 +346,73 @@
   </section>
 
 
-
-
-
   <!-- ══════════════════════════════════════════
-       TARIFS
+       NOS RÉALISATIONS — sélection
+       Trois projets de /realisations/, choisis pour la variété de leurs secteurs.
+       Cadres des captures : composant de css/realisations.css.
   ══════════════════════════════════════════ -->
-  <section id="tarifs" class="section section--abyss pricing-section pricing-section--animated" aria-label="Nos tarifs" data-meta-viewcontent="Formules &amp; Tarifs">
+  <section id="realisations" class="section section--animated-bg" aria-labelledby="selection-title">
     <div class="pricing-glow pricing-glow--blue" aria-hidden="true"></div>
     <div class="pricing-glow pricing-glow--teal" aria-hidden="true"></div>
-    <div class="container pricing-section-inner">
+    <div class="container">
 
-      <header class="section-header reveal">
-        <span class="section-tag">Nos formules</span>
-        <h2 class="section-title">Des offres transparentes,<br>pensées pour vos besoins</h2>
+      <header class="selection-header reveal">
+        <h2 id="selection-title" class="section-title selection-title">Nos réalisations</h2>
+        <p class="section-desc selection-intro">Une sélection de projets pensés pour le métier et le public de chacun.</p>
       </header>
 
-      <div class="pricing-grid" role="list">
+      <div class="selection-grid">
 
-        <!-- Lanceo -->
-        <article class="pricing-card reveal" role="listitem">
-          <header class="pricing-header">
-            <h3 class="pricing-name">Lanceo</h3>
-            <div class="pricing-price-row">
-              <div class="pricing-price" aria-label="Prix indicatif : 59 000 dinars algériens">
-                <span class="price-amount">59 000</span>
-                <span class="price-currency">DA</span>
-              </div>
+        <article class="selection-item selection-item--lead reveal">
+          <div class="device-pair">
+            <div class="frame frame--desktop layer layer--back">
+              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame-url">laboratoire-ghanes.com</span></div>
+              <img src="assets/realisations/laboratoire-ghanes/accueil-desktop-900.webp" srcset="assets/realisations/laboratoire-ghanes/accueil-desktop-900.webp 900w, assets/realisations/laboratoire-ghanes/accueil-desktop.webp 1600w" sizes="(min-width: 900px) 52vw, 70vw" width="900" height="563" loading="lazy" decoding="async" alt="Page d’accueil du site du Laboratoire Dr GHANES, à Tizi-Ouzou, sur ordinateur">
             </div>
-            <p class="pricing-sub">Une présence professionnelle en ligne pour présenter votre activité et rassurer vos futurs clients.</p>
-          </header>
-          <ul class="pricing-features" aria-label="Prestations incluses dans Lanceo">
-            <li><span class="feat-check" aria-hidden="true">✓</span> Site vitrine responsive</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> Design professionnel</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> Formulaire de contact</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> Boutons vers vos réseaux sociaux</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> Configuration SEO pour favoriser votre visibilité sur Google</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> Mise en ligne et vérifications</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> 1 mois de support après livraison</li>
-          </ul>
-          <a href="#contact" class="btn btn--ghost btn--full" id="cta-lanceo">Choisir Lanceo</a>
+            <div class="frame frame--phone layer layer--front">
+              <img src="assets/realisations/laboratoire-ghanes/accueil-mobile-360.webp" srcset="assets/realisations/laboratoire-ghanes/accueil-mobile-360.webp 360w, assets/realisations/laboratoire-ghanes/accueil-mobile.webp 780w" sizes="(min-width: 900px) 14vw, 24vw" width="360" height="779" loading="lazy" decoding="async" alt="Page d’accueil du site du Laboratoire Dr GHANES sur smartphone">
+            </div>
+          </div>
+          <div class="selection-text">
+            <h3 class="selection-name">Laboratoire Dr&nbsp;GHANES</h3>
+            <p class="selection-domain">Analyses médicales · Identité visuelle et site web</p>
+            <a class="selection-link" href="/realisations/laboratoire-ghanes">Découvrir le projet<span class="visually-hidden"> Laboratoire Dr GHANES</span> <span class="selection-arrow" aria-hidden="true">→</span></a>
+          </div>
         </article>
 
-        <!-- Essentia — Offre recommandée -->
-        <article class="pricing-card pricing-card--featured reveal delay-1" role="listitem">
-          <div class="pricing-badge" aria-label="Offre recommandée">Recommandée</div>
-          <header class="pricing-header">
-            <h3 class="pricing-name">Essentia</h3>
-            <div class="pricing-price-row">
-              <div class="pricing-price" aria-label="Prix indicatif : 89 000 dinars algériens">
-                <span class="price-amount">89 000</span>
-                <span class="price-currency">DA</span>
-              </div>
+        <article class="selection-item reveal">
+          <div class="selection-shot">
+            <div class="frame frame--desktop">
+              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame-url">gourari-dermatologue.com</span></div>
+              <img src="assets/realisations/dr-gourari/accueil-desktop-900.webp" srcset="assets/realisations/dr-gourari/accueil-desktop-900.webp 900w, assets/realisations/dr-gourari/accueil-desktop.webp 1600w" sizes="(min-width: 769px) 46vw, 92vw" width="900" height="563" loading="lazy" decoding="async" alt="Page d’accueil du site du Dr M. Gourari, dermatologue à Tizi-Ouzou, sur ordinateur">
             </div>
-            <p class="pricing-sub">Un site conçu pour renforcer votre crédibilité, gagner en positionnement sur Google et convertir vos visiteurs en contacts.</p>
-          </header>
-          <ul class="pricing-features" aria-label="Prestations incluses dans Essentia">
-            <li><span class="feat-check" aria-hidden="true">✓</span> Tout ce qui est inclus dans Lanceo</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> Design personnalisé à votre image</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> Parcours de navigation pensé pour inciter à vous contacter</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> Recherche de mots-clés et SEO approfondi</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> Google Search Console et configuration Analytics</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> Optimisation des images et des performances</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> Formation à la prise en main</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> 3 mois de support après livraison</li>
-          </ul>
-          <a href="#contact" class="btn btn--primary btn--full" id="cta-essentia">Choisir Essentia</a>
+          </div>
+          <div class="selection-text">
+            <h3 class="selection-name">Dr&nbsp;M.&nbsp;Gourari</h3>
+            <p class="selection-domain">Dermatologie · Identité visuelle et site web</p>
+            <a class="selection-link" href="/realisations/dr-gourari">Découvrir le projet<span class="visually-hidden"> Dr M. Gourari</span> <span class="selection-arrow" aria-hidden="true">→</span></a>
+          </div>
         </article>
 
-        <!-- Horizon -->
-        <article class="pricing-card reveal delay-2" role="listitem">
-          <header class="pricing-header">
-            <h3 class="pricing-name">Horizon</h3>
-            <div class="pricing-price pricing-price--custom" aria-label="Prix indicatif à partir de 120 000 dinars algériens">
-              <span class="price-amount">Dès 120 000</span>
-              <span class="price-currency">DA</span>
+        <article class="selection-item reveal delay-1">
+          <div class="selection-shot">
+            <div class="frame frame--desktop">
+              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame-url">ecolematernellelila.com</span></div>
+              <img src="assets/realisations/lila/accueil-desktop-2026-900.webp" srcset="assets/realisations/lila/accueil-desktop-2026-900.webp 900w, assets/realisations/lila/accueil-desktop-2026.webp 1600w" sizes="(min-width: 769px) 46vw, 92vw" width="900" height="562" loading="lazy" decoding="async" alt="Page d’accueil du site de l’École Maternelle Lila sur ordinateur : crèche et école maternelle à Tizi-Ouzou">
             </div>
-            <p class="pricing-sub">Une stratégie digitale à la hauteur de vos ambitions.</p>
-            <p class="pricing-limit">Projet sur mesure · Devis personnalisé</p>
-          </header>
-          <ul class="pricing-features" aria-label="Prestations incluses dans Horizon">
-            <li><span class="feat-check" aria-hidden="true">✓</span> Cadrage stratégique et définition des besoins</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> Architecture et design sur mesure</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> SEO initial et stratégie de contenus</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> Fonctionnalités adaptées au projet</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> Intégration des outils et services utiles à votre activité</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> Formation et accompagnement au lancement</li>
-            <li><span class="feat-check" aria-hidden="true">✓</span> 6 mois de support après livraison</li>
-          </ul>
-          <a href="#contact" class="btn btn--ghost btn--full" id="cta-horizon">Parlons de votre projet</a>
+          </div>
+          <div class="selection-text">
+            <h3 class="selection-name">École Maternelle Lila</h3>
+            <p class="selection-domain">Éducation · Création de site web</p>
+            <a class="selection-link" href="/realisations/ecole-maternelle-lila">Découvrir le projet<span class="visually-hidden"> École Maternelle Lila</span> <span class="selection-arrow" aria-hidden="true">→</span></a>
+          </div>
         </article>
 
       </div>
 
-      <p class="pricing-note reveal">
-        Prix indicatifs, susceptibles d'évoluer selon le périmètre du projet. Le nom de domaine et l'hébergement sont facturés séparément, selon les frais du prestataire.
-        <a href="#contact">Contactez-nous</a> pour un devis personnalisé.
-      </p>
+      <div class="selection-cta reveal">
+        <a href="/realisations/" class="btn btn--ghost">Découvrir toutes nos réalisations <span class="btn-arrow" aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 
@@ -676,7 +640,6 @@
           <ul role="list">
             <li><a href="/#services">Notre expertise</a></li>
             <li><a href="/realisations/">Nos réalisations</a></li>
-            <li><a href="/#tarifs">Formules &amp; Tarifs</a></li>
             <li><a href="/#contact">Nous contacter</a></li>
           </ul>
         </nav>
@@ -700,6 +663,6 @@
   </footer>
 
   <script src="js/consent.js?v=6f2f604a"></script>
-  <script src="js/main.js?v=09309d51"></script>
+  <script src="js/main.js?v=ae4751c0"></script>
 </body>
 </html>
