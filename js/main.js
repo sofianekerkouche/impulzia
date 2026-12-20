@@ -388,13 +388,35 @@
     burger.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation');
+    document.documentElement.classList.toggle('menu-open', open); // veil shown, page scroll locked
+  }
+
+  // Veil over the page: a tap on it closes the menu without reaching what lies below.
+  const veil = document.createElement('div');
+  veil.className = 'nav-veil';
+  veil.addEventListener('click', () => setOpen(false));
+  document.body.append(veil);
+
+  // Bottom of the menu: the footer's social links, copied so that their URLs
+  // and icons have a single source (components/footer.html).
+  const footerSocial = document.querySelector('.footer-social');
+  let socialItem = null;
+  if (footerSocial) {
+    const social = footerSocial.cloneNode(true);
+    social.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    const label = document.createElement('p');
+    label.textContent = 'Suivez-nous';
+    socialItem = document.createElement('li');
+    socialItem.className = 'nav-social';
+    socialItem.append(label, social);
+    navLinks.append(socialItem);
   }
 
   burger.addEventListener('click', () => setOpen(!isOpen()));
 
-  // Close on link click
+  // Close on link click, except for the social links: they open another tab.
   navLinks.addEventListener('click', (e) => {
-    if (e.target.closest('a')) setOpen(false);
+    if (e.target.closest('a:not([target="_blank"])')) setOpen(false);
   });
 
   document.addEventListener('keydown', (e) => {
@@ -410,13 +432,14 @@
 
   // Tab follows the HTML order: links after the logo on desktop (as
   // written), right after the burger up to 1024px. CSS cannot change that order.
-  // Up to 768px the header has no room for the CTA: it becomes the last menu item.
+  // Up to 768px the header has no room for the CTA: it joins the menu, above the social links.
   const desktop     = window.matchMedia('(min-width: 1025px)');
   const phone       = window.matchMedia('(max-width: 768px)');
   const beforeLinks = navLinks.previousElementSibling;
   const afterCta    = navbar.querySelector('.theme-toggle');
   const cta         = navbar.querySelector('.nav-cta');
   const ctaItem     = document.createElement('li');
+  ctaItem.className = 'nav-cta-item';
 
   function placeLinks() {
     if (desktop.matches) beforeLinks.after(navLinks);
@@ -424,7 +447,7 @@
     if (!cta) return;
     if (phone.matches) {
       ctaItem.append(cta);
-      navLinks.append(ctaItem);
+      navLinks.insertBefore(ctaItem, socialItem);
     } else {
       (afterCta || burger).before(cta);
       ctaItem.remove();
